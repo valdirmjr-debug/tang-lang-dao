@@ -23,6 +23,7 @@
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 5.5h18v13H3zM3.6 6.2 12 13l8.4-6.8"/></symbol>
   <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v2.7c-1.4.1-2.6-.3-3.9-1.1v5.5c0 3.4-2.4 5.9-5.8 5.9a5.6 5.6 0 0 1-5.6-5.7c0-3.6 3.2-6.2 6.8-5.5v2.8c-1.8-.5-3.8.6-3.8 2.6 0 1.6 1.2 2.8 2.7 2.8 1.6 0 2.8-1.1 2.8-3.1V3Z"/></symbol>
   <symbol id="i-abre" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M6 9l6 6 6-6"/></symbol>
 </svg>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -34,7 +35,7 @@
     <li><a href="sobre.html">Sobre Nós</a></li>
     <li><a href="locais.html">Locais de Treino</a></li>
     <li class="nav__grupo"><a href="modalidades.html">Modalidades</a><button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-modalidades"><svg aria-hidden="true"><use href="#i-abre"/></svg><span class="so-leitor">Abrir submenu de Modalidades</span></button>
-      <ul class="nav__sub" id="sub-modalidades"><li><a href="kung-fu.html">Kung Fu</a></li><li><a href="tai-chi.html">Tai Chi</a></li></ul></li>
+      <ul class="nav__sub" id="sub-modalidades"><li><a href="kung-fu.html">Kung Fu</a></li><li><a href="tai-chi.html">Tai Chi</a></li><li><a href="danca-do-leao.html">Dança do Leão</a></li></ul></li>
     <li><a href="genealogia.html">Genealogia</a></li>
     <li class="nav__grupo atual"><a href="portal.html">Portal do Aluno</a><button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-portal"><svg aria-hidden="true"><use href="#i-abre"/></svg><span class="so-leitor">Abrir submenu de Portal do Aluno</span></button>
       <ul class="nav__sub" id="sub-portal"><li><a href="alunos.html">Lista de Alunos</a></li><li><a href="hall-da-fama.html" aria-current="page">Hall da Fama</a></li><li><a href="aulas.html">Acesso às Aulas</a></li></ul></li>
@@ -66,6 +67,7 @@
   <div class="filtros" role="group" aria-label="Filtrar resultados">
     <label class="selecao">Atleta <select id="f-atleta"><option value="">Todos</option></select></label>
     <label class="selecao">Liga <select id="f-liga"><option value="">Todas</option></select></label>
+    <label class="selecao">Medalha <select id="f-medalha"><option value="">Todas</option><option value="Ouro">Ouro</option><option value="Prata">Prata</option><option value="Bronze">Bronze</option><option value="demais">Demais colocações</option></select></label>
   </div>
   <div class="rolar"><table class="dados dados--hall">
     <caption class="so-leitor">Resultados por evento, atleta, categoria e posição</caption>
@@ -75,9 +77,12 @@
   <div class="ligas-legenda">
     <h3>Ligas</h3>
     <ul class="ligas">
+      <li><b>CBAMC</b> Confederação Brasileira de Artes Marciais Chinesas – Kung Fu.</li>
+      <li><b>CBKW</b> Confederação Brasileira de Kung Fu Wushu.</li>
       <li><b>CIKOBAM</b> Confederação Interestadual de Kung Fu Open Brasil de Artes Marciais, administrada pelo Grão-Mestre Barbosa.</li>
-      <li><b>LNKF</b> Liga Nacional de Kung Fu, administrada pelo Mestre Marcio Silva.</li>
+      <li><b>FPKF</b> Federação Paulista de Kung Fu.</li>
       <li><b>LBKF</b> Liga Brasileira de Kung Fu, administrada pelo Mestre Paulo Silva.</li>
+      <li><b>LNKF</b> Liga Nacional de Kung Fu, administrada pelo Mestre Marcio Silva.</li>
     </ul>
   </div>
   <div class="nota notas-hall">
@@ -113,6 +118,7 @@
       <li><a href="modalidades.html">Modalidades</a></li>
       <li class="rodape__sub"><a href="kung-fu.html">Kung Fu</a></li>
       <li class="rodape__sub"><a href="tai-chi.html">Tai Chi</a></li>
+      <li class="rodape__sub"><a href="danca-do-leao.html">Dança do Leão</a></li>
       <li><a href="genealogia.html">Genealogia</a></li>
       <li><a href="portal.html">Portal do Aluno</a></li>
       <li><a href="professores.html">Corpo Docente</a></li>

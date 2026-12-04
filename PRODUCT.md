@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML/CSS/JS on Netlify (SiteCaio5 version, November 2026, from the owner's spec "Ajustes para o novo modelo de site"). One Netlify Function (`netlify/functions/visitas.mjs`, Netlify Blobs) counts visits for the footer. Pages are generated from sources by a build script; data files `assets/dados-alunos.js`, `dados-hall.js` and `dados-grade.js` come from the owner's spreadsheets and curriculum PDF. Do not deploy or change the domain without the owner asking.
+Static HTML/CSS/JS on Netlify (SiteCaio6 version, December 2026, from the owner's spec "Ajustes modelo do site 2.0"; adds the Dança do Leão modality and page, and a Google Apps Script backend for the student login). One Netlify Function (`netlify/functions/visitas.mjs`, Netlify Blobs) counts visits for the footer. Pages are generated from sources by a build script; data files `assets/dados-alunos.js`, `dados-hall.js` and `dados-grade.js` come from the owner's spreadsheets and curriculum PDF. Do not deploy or change the domain without the owner asking.
 
 ## Users
 
@@ -27,7 +27,7 @@ An innovative teaching system: the curriculum is split into mandatory and electi
 
 ## Operating Context
 
-One location, Unidade Taipas: Estrada das Taipas, 3931, Jardim Alvina, São Paulo - SP, 02991-270. Mon–Fri 17h–21h, Mon–Fri 16h Online, Tue–Thu and Sat 8h–11h, Friday 8h–10h Online. Online classes are for students outside São Paulo state. Slogan: "Encontre conosco seu Kung Fu e seu Tai Chi". Modalities: Kung Fu (Louva-Deus) and Tai Chi (Nei Jia method: Yang, Bagua Zhang, Xing Yi Quan), plus Kids from age 8. Shifu Caio Petrelis is founder and teacher of the Taipas unit (featured); Laoshi Vinicius David is secondary. WhatsApp (11) 95157-7456. Email institutotanglangdao@gmail.com. Instagram @tanglangdao, TikTok @institutotanglang.
+One location, Unidade Taipas: Estrada das Taipas, 3931, Jardim Alvina, São Paulo - SP, 02991-270. Mon–Fri 17h–21h, Mon–Fri 16h Online, Tue–Thu and Sat 8h–12h (Dança do Leão at 11h), Friday 8h–10h Online. Online classes are for students outside São Paulo state. Slogan: "Encontre conosco seu Kung Fu e seu Tai Chi". Modalities: Kung Fu (Louva-Deus) and Tai Chi (Nei Jia method: Yang, Bagua Zhang, Xing Yi Quan), plus Kids from age 8. Shifu Caio Petrelis is founder and teacher of the Taipas unit (featured); Laoshi Vinicius David is secondary. WhatsApp (11) 95157-7456. Email institutotanglangdao@gmail.com. Instagram @tanglangdao, TikTok @institutotanglang.
 
 ## Capabilities and Constraints
 

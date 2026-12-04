@@ -1,4 +1,4 @@
-/* Portal do Aluno: lista de alunos, hall da fama e o protótipo da área de aulas */
+/* Portal do Aluno: lista de alunos, hall da fama e o acesso às aulas */
 (function () {
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -6,17 +6,30 @@
   var calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var FAIXAS = {
-    10: ["Pré-Fase", "Sem faixa", ""], 9: ["Faixa Branca", "第九级 - 白丝带"], 8: ["Faixa Amarela", "第八级 - 黄丝带"], 7: ["Faixa Laranja", "第七级 - 橙丝带"],
+    10: ["Pré-Faixa", "Sem faixa", ""], 9: ["Faixa Branca", "第九级 - 白丝带"], 8: ["Faixa Amarela", "第八级 - 黄丝带"], 7: ["Faixa Laranja", "第七级 - 橙丝带"],
     6: ["Faixa Verde", "第六级 - 绿丝带"], 5: ["Faixa Azul", "第五级 - 蓝丝带"], 4: ["Faixa Roxa", "第四级 - 紫丝带"], 3: ["Faixa Marrom", "第三级 - 棕丝带"],
     2: ["Faixa Vermelha", "第二级 - 红丝带"], 1: ["Faixa Preta", "第一级 - 黑丝带"]
   };
   function nomeGrau(g) { return g + (g === 10 ? "ª" : "º") + " grau, " + FAIXAS[g][0]; }
 
-  /* ---------------- Planilha do Google ----------------
-     A Lista de Alunos e o Hall da Fama leem a planilha "Site Tang Lang Dao - Alunos e Hall da Fama"
-     (Drive do Valdir, compartilhada como leitura para quem tem o link). Se ela não responder,
-     o site usa os dados salvos em dados-alunos.js e dados-hall.js. */
+  /* ---------------- De onde vêm os dados ----------------
+     1. O "app da web" do Google Apps Script ligado à planilha (endereço abaixo). Ele entrega a lista
+        de alunos e o hall da fama SEM as colunas Login e Senha, confere o login e entrega as grades.
+     2. Se o endereço estiver vazio ou não responder: a leitura pública da planilha (só funciona
+        enquanto a planilha estiver compartilhada como leitura).
+     3. Por último, os dados salvos em dados-alunos.js e dados-hall.js.
+     Veja PORTAL.md e apps-script/Codigo.gs. */
+  var APPS_SCRIPT = "";
   var PLANILHA = "13XxGbYrXXgeMCqHQd-lh7T8QWEN1amcudW_s0VZ86bw";
+
+  function comPrazo(ms) { var ctl = window.AbortController ? new AbortController() : null; return { sinal: ctl ? ctl.signal : undefined, t: ctl && setTimeout(function () { ctl.abort(); }, ms) }; }
+  /* POST com corpo text/plain: o navegador não faz a consulta prévia (CORS) que o Apps Script não aceita */
+  function servidor(dados, ms) {
+    if (!APPS_SCRIPT) return Promise.reject(new Error("sem-servidor"));
+    var p = comPrazo(ms || 15000);
+    return fetch(APPS_SCRIPT, { method: "POST", body: JSON.stringify(dados), headers: { "Content-Type": "text/plain;charset=utf-8" }, signal: p.sinal, cache: "no-store" })
+      .then(function (r) { if (p.t) clearTimeout(p.t); if (!r.ok) throw new Error("http"); return r.json(); });
+  }
   function csv(txt) {
     var linhas = [], l = [], c = "", q = false;
     for (var i = 0; i < txt.length; i++) {
@@ -31,11 +44,16 @@
     var cab = (linhas.shift() || []).map(function (h) { return h.trim(); });
     return linhas.filter(function (r) { return r.some(function (v) { return v.trim(); }); }).map(function (r) { var o = {}; cab.forEach(function (h, k) { o[h] = (r[k] || "").trim(); }); return o; });
   }
-  function aba(nome) {
-    var ctl = window.AbortController ? new AbortController() : null, t = ctl && setTimeout(function () { ctl.abort(); }, 5000);
-    return fetch("https://docs.google.com/spreadsheets/d/" + PLANILHA + "/gviz/tq?tqx=out:csv&headers=1&sheet=" + encodeURIComponent(nome), { cache: "no-store", signal: ctl ? ctl.signal : undefined })
-      .then(function (r) { if (t) clearTimeout(t); if (!r.ok) throw 0; return r.text(); })
+  function abaPublica(nome) {
+    var p = comPrazo(5000);
+    return fetch("https://docs.google.com/spreadsheets/d/" + PLANILHA + "/gviz/tq?tqx=out:csv&headers=1&sheet=" + encodeURIComponent(nome), { cache: "no-store", signal: p.sinal })
+      .then(function (r) { if (p.t) clearTimeout(p.t); if (!r.ok) throw 0; return r.text(); })
       .then(function (txt) { if (/^\s*</.test(txt)) throw 0; return csv(txt); });
+  }
+  /* devolve { Alunos: [...], Resultados: [...], Atletas: [...] } com as abas pedidas */
+  function planilha(abas) {
+    return servidor({ acao: "dados" }, 8000).then(function (d) { if (!d || !d.ok) throw 0; return d.abas; })
+      .catch(function () { return Promise.all(abas.map(abaPublica)).then(function (r) { var o = {}; abas.forEach(function (a, i) { o[a] = r[i]; }); return o; }); });
   }
   function num(v) { var n = parseInt(v, 10); return isNaN(n) ? 0 : n; }
 
@@ -43,9 +61,9 @@
   var lista = $("#lista-alunos");
   if (lista && window.TLD_ALUNOS) {
     lista.setAttribute("aria-busy", "true");
-    aba("Alunos").then(function (rows) {
-      var al = rows.filter(function (r) { return r["Nome"]; }).map(function (r) {
-        return { n: r["Nome"], kf: num(r["Grau Kung Fu"]) || null, tc: num(r["Grau Tai Chi"]) || null, a: !/^inativ/i.test(r["Situação"] || "") };
+    planilha(["Alunos"]).then(function (d) {
+      var al = (d.Alunos || []).filter(function (r) { return r["Nome"]; }).map(function (r) {
+        return { n: r["Nome"], kf: num(r["Grau Kung Fu"]) || null, tc: num(r["Grau Tai Chi"]) || null, a: !/^inativ/i.test(r["Situação"] || ""), d: /^s/i.test(r["Discípulo?"] || "") };
       });
       if (!al.length) throw 0;
       iniciaAlunos({ alunos: al, auto: true });
@@ -53,8 +71,8 @@
   }
   function iniciaAlunos(D) {
     lista.removeAttribute("aria-busy");
-    var sit = "todos", mod = "todas", busca = "";
-    var alunos = D.alunos.slice().sort(function (a, b) { return a.n.localeCompare(b.n, "pt-BR"); });
+    var sit = "todos", mod = "todas", busca = "", ordem = "nome";
+    var alunos = D.alunos.slice();
     $("#atualizado-alunos").textContent = D.auto ? "Lista atualizada automaticamente." : "Lista atualizada em " + D.atualizado + ".";
     function faixa(g, rot) {
       var s = el("span", "tabuleta__faixa");
@@ -63,7 +81,21 @@
       return s;
     }
     function semAcento(t) { return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+    /* graduação usada na ordem: a da modalidade filtrada, ou a mais alta das duas (1º grau é a mais alta) */
+    function grau(a) {
+      if (mod === "kf") return a.kf || 11; if (mod === "tc") return a.tc || 11;
+      return Math.min(a.kf || 11, a.tc || 11);
+    }
+    function ordena() {
+      var porNome = function (a, b) { return a.n.localeCompare(b.n, "pt-BR"); };
+      alunos.sort(function (a, b) {
+        if (ordem === "cresc") return grau(b) - grau(a) || porNome(a, b);
+        if (ordem === "decr") return grau(a) - grau(b) || porNome(a, b);
+        return porNome(a, b);
+      });
+    }
     function desenhaLista() {
+      ordena();
       lista.textContent = "";
       var q = semAcento(busca.trim()), n = 0, i = 0;
       alunos.forEach(function (a) {
@@ -72,7 +104,9 @@
         if (q && semAcento(a.n).indexOf(q) < 0) return;
         var li = el("li", "tabuleta" + (a.a ? "" : " tabuleta--inativo"));
         li.style.setProperty("--i", i++);
-        li.appendChild(el("span", "tabuleta__nome", a.n));
+        var nome = el("span", "tabuleta__nome", a.n);
+        if (a.d) { var st = el("span", "estrela tabuleta__estrela", "★"); st.title = "Discípulo oficial do Shifu Caio Petrelis"; st.setAttribute("role", "img"); st.setAttribute("aria-label", "Discípulo oficial do Shifu Caio Petrelis"); nome.appendChild(st); }
+        li.appendChild(nome);
         var g = el("span", "tabuleta__graus");
         if (a.kf) g.appendChild(faixa(a.kf, "Kung Fu"));
         if (a.tc) g.appendChild(faixa(a.tc, "Tai Chi"));
@@ -84,20 +118,23 @@
       $("#contagem-alunos").textContent = n === alunos.length ? alunos.length + " alunos, " + ativos + " ativos" : n + (n === 1 ? " aluno encontrado" : " alunos encontrados");
       if (!n) lista.appendChild(el("li", "tabuletas__vazio", "Nenhum nome encontrado."));
     }
-    $$("[data-sit]").forEach(function (b, _, t) { b.addEventListener("click", function () { t.forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); sit = b.dataset.sit; desenhaLista(); }); });
-    $$("[data-mod]").forEach(function (b, _, t) { b.addEventListener("click", function () { t.forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); mod = b.dataset.mod; desenhaLista(); }); });
+    function grupo(attr, fn) { $$("[" + attr + "]").forEach(function (b, _, t) { b.addEventListener("click", function () { t.forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); fn(b.getAttribute(attr)); desenhaLista(); }); }); }
+    grupo("data-sit", function (v) { sit = v; });
+    grupo("data-mod", function (v) { mod = v; });
+    grupo("data-ordem", function (v) { ordem = v; });
     $("#busca-aluno").addEventListener("input", function (e) { busca = e.target.value; desenhaLista(); });
     desenhaLista();
   }
 
   /* ---------------- Hall da fama ---------------- */
+  var LIGAS = ["CBAMC", "CBKW", "CIKOBAM", "FPKF", "LBKF", "LNKF"];
   var lAtletas = $("#atletas");
   if (lAtletas && window.TLD_HALL) {
-    Promise.all([aba("Resultados"), aba("Atletas")]).then(function (r) {
-      var ev = r[0].filter(function (e) { return e["Atleta"] && e["Evento"]; }).map(function (e) { return { e: e["Evento"], l: e["Liga"], n: e["Atleta"], c: e["Categoria"], p: e["Posição"] }; });
+    planilha(["Resultados", "Atletas"]).then(function (d) {
+      var ev = (d.Resultados || []).filter(function (e) { return e["Atleta"] && e["Evento"]; }).map(function (e) { return { e: e["Evento"], l: e["Liga"], n: e["Atleta"], c: e["Categoria"], p: e["Posição"] }; });
       if (!ev.length) throw 0;
       var at = {};
-      r[1].forEach(function (a) { if (a["Atleta"]) at[a["Atleta"]] = { n: a["Atleta"], mu: num(a["Municipal"]), es: num(a["Estadual"]), na: num(a["Nacional"]), in: num(a["Internacional"]), ou: 0, pr: 0, br: 0 }; });
+      (d.Atletas || []).forEach(function (a) { if (a["Atleta"]) at[a["Atleta"]] = { n: a["Atleta"], mu: num(a["Municipal"]), es: num(a["Estadual"]), na: num(a["Nacional"]), in: num(a["Internacional"]), ou: 0, pr: 0, br: 0 }; });
       ev.forEach(function (e) {
         var a = at[e.n] || (at[e.n] = { n: e.n, mu: 0, es: 0, na: 0, in: 0, ou: 0, pr: 0, br: 0 });
         var p = (e.p || "").toLowerCase(); if (p === "ouro") a.ou++; else if (p === "prata") a.pr++; else if (p === "bronze") a.br++;
@@ -146,53 +183,39 @@
       lAtletas.appendChild(li);
     });
     /* tabela de resultados */
-    var fA = $("#f-atleta"), fL = $("#f-liga"), corpo = $("#tabela-resultados");
+    var fA = $("#f-atleta"), fL = $("#f-liga"), fM = $("#f-medalha"), corpo = $("#tabela-resultados");
     var nomes = []; HF.eventos.forEach(function (e) { if (nomes.indexOf(e.n) < 0) nomes.push(e.n); });
     nomes.sort(function (a, b) { return a.localeCompare(b, "pt-BR"); }).forEach(function (n) { var o = el("option", null, n); o.value = n; fA.appendChild(o); });
-    ["CIKOBAM", "LNKF", "LBKF"].forEach(function (n) { var o = el("option", null, n); o.value = n; fL.appendChild(o); });
+    var ligas = LIGAS.slice(); HF.eventos.forEach(function (e) { if (e.l && ligas.indexOf(e.l) < 0) ligas.push(e.l); });
+    ligas.sort().forEach(function (n) { var o = el("option", null, n); o.value = n; fL.appendChild(o); });
+    function medalha(p) { return p === "Ouro" || p === "Prata" || p === "Bronze" ? p : "demais"; }
     function tabela() {
-      corpo.textContent = "";
+      corpo.textContent = ""; var n = 0;
       HF.eventos.forEach(function (e) {
-        if (fA.value && e.n !== fA.value) return; if (fL.value && e.l !== fL.value) return;
+        if (fA.value && e.n !== fA.value) return; if (fL.value && e.l !== fL.value) return; if (fM && fM.value && medalha(e.p) !== fM.value) return;
         var tr = el("tr");
         [e.e, e.l, e.n, e.c].forEach(function (v) { tr.appendChild(el("td", null, v)); });
         var tdp = el("td"), cls = e.p === "Ouro" ? "ou" : e.p === "Prata" ? "pr" : e.p === "Bronze" ? "br" : "";
         tdp.appendChild(el("span", "chip" + (cls ? " chip--" + cls : ""), e.p)); tr.appendChild(tdp);
-        corpo.appendChild(tr);
+        corpo.appendChild(tr); n++;
       });
+      if (!n) { var tr = el("tr"), td = el("td", null, "Nenhum resultado com esses filtros."); td.colSpan = 5; tr.appendChild(td); corpo.appendChild(tr); }
     }
-    fA.addEventListener("change", tabela); fL.addEventListener("change", tabela); tabela();
+    [fA, fL, fM].forEach(function (s) { if (s) s.addEventListener("change", tabela); }); tabela();
     if (calmo) document.documentElement.classList.add("calmo");
   }
 
-  /* ---------------- Acesso às aulas (protótipo) ---------------- */
+  /* ---------------- Acesso às aulas ---------------- */
   var AREA = document.body.dataset.area;
   if (!AREA) return;
-  /* PROTÓTIPO: os cadastros ficam salvos só neste navegador (localStorage). Para valer de verdade,
-     login, senhas e o conteúdo das grades precisam ficar num servidor; veja PORTAL.md. */
-  var CHAVE = "tld-cadastros", SESSAO = "tld-sessao", INATIVO_MS = 10 * 60 * 1000;
-  function hash(txt) {
-    if (window.crypto && crypto.subtle && window.TextEncoder) return crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); });
-    var h = 5381; for (var i = 0; i < txt.length; i++) h = ((h << 5) + h + txt.charCodeAt(i)) | 0; return Promise.resolve("x" + (h >>> 0).toString(16));
-  }
-  function sal() { return Math.random().toString(36).slice(2, 10); }
-  function ler() { try { return JSON.parse(localStorage.getItem(CHAVE)) || null; } catch (e) { return null; } }
-  function grava(l) { try { localStorage.setItem(CHAVE, JSON.stringify(l)); return true; } catch (e) { return false; } }
-  var EXEMPLOS = [
-    { nome: "Professor (exemplo)", email: "professor@exemplo.com", login: "professor", senha: "tld2026", arte: "kf+tc", kf: 1, tc: 1, admin: true },
-    { nome: "Aluno de Kung Fu (exemplo)", email: "aluno.kungfu@exemplo.com", login: "aluno.kungfu", senha: "kungfu", arte: "kf", kf: 6, tc: null },
-    { nome: "Aluna de Tai Chi (exemplo)", email: "aluna.taichi@exemplo.com", login: "aluna.taichi", senha: "taichi", arte: "tc", kf: null, tc: 9 },
-    { nome: "Aluno das duas (exemplo)", email: "aluno.ambos@exemplo.com", login: "aluno.ambos", senha: "ambos", arte: "kf+tc", kf: 8, tc: 10 }
-  ];
-  function cadastros() {
-    var l = ler(); if (l) return Promise.resolve(l);
-    return Promise.all(EXEMPLOS.map(function (u) { var s = sal(); return hash(s + u.senha).then(function (h) { var c = Object.assign({}, u, { sal: s, hash: h }); delete c.senha; return c; }); }))
-      .then(function (l2) { grava(l2); return l2; });
-  }
-  function sessao() { try { var s = JSON.parse(sessionStorage.getItem(SESSAO)); if (s && Date.now() - s.ult < INATIVO_MS) return s; sessionStorage.removeItem(SESSAO); } catch (e) {} return null; }
+  var SESSAO = "tld-sessao", INATIVO_MS = 10 * 60 * 1000;
+  function sessao() { try { var s = JSON.parse(sessionStorage.getItem(SESSAO)); if (s && s.token && Date.now() - s.ult < INATIVO_MS) return s; sessionStorage.removeItem(SESSAO); } catch (e) {} return null; }
   function salvaSessao(s) { try { sessionStorage.setItem(SESSAO, JSON.stringify(s)); } catch (e) {} }
-  function sair(motivo) { try { sessionStorage.removeItem(SESSAO); } catch (e) {} location.href = "aulas.html" + (motivo ? "?saiu=" + motivo : ""); }
-
+  function sair(motivo) {
+    var s = null; try { s = JSON.parse(sessionStorage.getItem(SESSAO)); sessionStorage.removeItem(SESSAO); } catch (e) {}
+    if (s && s.token) servidor({ acao: "sair", token: s.token }, 3000).catch(function () {});
+    location.href = "aulas.html" + (motivo ? "?saiu=" + motivo : "");
+  }
   /* 10 minutos sem atividade: desconecta */
   function vigia() {
     var s = sessao(); if (!s) { sair("expirou"); return null; }
@@ -204,174 +227,108 @@
   }
 
   if (AREA === "login") {
-    var aviso = $("#aviso-login"), q = new URLSearchParams(location.search);
+    var aviso = $("#aviso-login"), q = new URLSearchParams(location.search), bE = $("#entrar");
     if (q.get("saiu") === "expirou") aviso.textContent = "Sua sessão foi encerrada após 10 minutos sem atividade. Entre de novo.";
-    if (sessao()) { aviso.textContent = "Você já está conectado."; }
-    cadastros();
+    if (sessao()) { location.href = "aulas-modalidade.html"; return; }
+    if (!APPS_SCRIPT) aviso.textContent = "O acesso às aulas ainda está sendo configurado. Em breve você poderá entrar por aqui.";
     $("#form-login").addEventListener("submit", function (e) {
       e.preventDefault();
-      var login = $("#login").value.trim().toLowerCase(), senha = $("#senha").value;
-      cadastros().then(function (l) {
-        var u = l.filter(function (x) { return x.login.toLowerCase() === login; })[0];
-        if (!u) { aviso.textContent = "Login ou senha não conferem."; return; }
-        return hash(u.sal + senha).then(function (h) {
-          if (h !== u.hash) { aviso.textContent = "Login ou senha não conferem."; $("#senha").select(); return; }
-          salvaSessao({ login: u.login, ult: Date.now() });
-          location.href = u.admin && $("#como-prof").checked ? "aulas-admin.html" : "aulas-modalidade.html";
-        });
-      });
-    });
-    $("#esqueci").addEventListener("click", function () {
-      aviso.textContent = "Na versão final, o site envia um e-mail automático para o endereço cadastrado com um link para criar uma senha nova. Neste protótipo, peça ao professor para redefinir sua senha.";
+      if (!APPS_SCRIPT) return;
+      var login = $("#login").value.trim(), senha = $("#senha").value;
+      aviso.textContent = "Conferindo…"; bE.disabled = true;
+      servidor({ acao: "login", login: login, senha: senha }).then(function (r) {
+        bE.disabled = false;
+        if (r && r.ok) {
+          salvaSessao({ token: r.token, nome: r.nome, kf: r.kf || null, tc: r.tc || null, ult: Date.now() });
+          location.href = "aulas-modalidade.html"; return;
+        }
+        var erro = r && r.erro;
+        if (erro === "login") { aviso.textContent = "O nome de usuário está errado. Tente novamente ou solicite ajuda ao professor."; $("#login").select(); }
+        else if (erro === "senha") { aviso.textContent = "A senha está errada. Tente novamente ou solicite ajuda ao professor."; $("#senha").select(); }
+        else if (erro === "inativo") aviso.textContent = "Seu cadastro está inativo. Fale com o professor para reativar o acesso.";
+        else if (erro === "bloqueado") aviso.textContent = "Muitas tentativas com senha errada. Aguarde 15 minutos ou solicite ajuda ao professor.";
+        else aviso.textContent = "Não foi possível entrar agora. Tente de novo em instantes.";
+      }).catch(function () { bE.disabled = false; aviso.textContent = "Não foi possível falar com o servidor. Verifique sua internet e tente de novo."; });
     });
     return;
   }
 
   var S = vigia(); if (!S) return;
-  cadastros().then(function (l) {
-    var U = l.filter(function (x) { return x.login === S.login; })[0];
-    if (!U) return sair("");
-    $$("[data-nome-aluno]").forEach(function (e) { e.textContent = U.nome; });
+  $$("[data-nome-aluno]").forEach(function (e) { e.textContent = S.nome; });
 
-    if (AREA === "modalidade") {
-      [["kf", "Kung Fu"], ["tc", "Tai Chi"]].forEach(function (m) {
-        var b = $("#mod-" + m[0]), pratica = !!U[m[0]];
-        if (pratica) { b.href = "aulas-grade.html?m=" + m[0]; $(".mod__grau", b).textContent = "Sua graduação: " + nomeGrau(U[m[0]]); }
-        else { b.removeAttribute("href"); b.setAttribute("aria-disabled", "true"); b.classList.add("mod--off"); $(".mod__grau", b).textContent = "Você não está matriculado nesta modalidade."; }
-      });
-      if (U.admin) { var pa = $("#link-admin"); if (pa) pa.hidden = false; }
+  if (AREA === "modalidade") {
+    [["kf", "Kung Fu"], ["tc", "Tai Chi"]].forEach(function (m) {
+      var b = $("#mod-" + m[0]), g = S[m[0]];
+      if (g) { b.href = "aulas-grade.html?m=" + m[0]; $(".mod__grau", b).textContent = "Sua graduação: " + nomeGrau(g); }
+      else { b.removeAttribute("href"); b.setAttribute("aria-disabled", "true"); b.classList.add("mod--off"); $(".mod__grau", b).textContent = "Você não está matriculado nesta modalidade."; }
+    });
+  }
+
+  if (AREA === "grade") {
+    var m = new URLSearchParams(location.search).get("m");
+    if (m !== "kf" && m !== "tc") m = S.kf ? "kf" : "tc";
+    if (!S[m]) { location.href = "aulas-modalidade.html"; return; }
+    /* Kung Fu começa na Faixa Branca (9º grau); Tai Chi na Pré-Faixa (10º grau). O aluno vê a sua graduação e as anteriores. */
+    var meu = S[m], topo = m === "kf" ? 9 : 10, cacheImg = {};
+    $("#t-modalidade").textContent = m === "kf" ? "Kung Fu" : "Tai Chi";
+    var cascata = $("#cascata"), atual = null;
+    for (var g = topo; g >= 1; g--) {
+      (function (g) {
+        var li = el("li", "grau"), pode = g >= meu, b = el("button", "grau__btn");
+        b.type = "button";
+        var f = el("span", "faixa faixa--" + g); f.setAttribute("aria-hidden", "true"); b.appendChild(f);
+        b.appendChild(el("span", "grau__nome", nomeGrau(g)));
+        if (FAIXAS[g][1] && g !== 10) { var z = el("span", "zh grau__zh", FAIXAS[g][1]); z.lang = "zh"; b.appendChild(z); }
+        if (!pode) { b.disabled = true; b.appendChild(el("span", "grau__tranca", "Bloqueado")); }
+        else b.addEventListener("click", function () { abre(g, true); });
+        li.appendChild(b); cascata.appendChild(li);
+      })(g);
     }
-
-    if (AREA === "grade") {
-      var m = new URLSearchParams(location.search).get("m");
-      if (m !== "kf" && m !== "tc") m = U.kf ? "kf" : "tc";
-      if (!U[m]) { location.href = "aulas-modalidade.html"; return; }
-      var meu = U[m], topo = m === "kf" ? 9 : 10, GR = (window.TLD_GRADE || {})[m] || {};
-      $("#t-modalidade").textContent = m === "kf" ? "Kung Fu" : "Tai Chi";
-      var cascata = $("#cascata"), atual = null;
-      for (var g = topo; g >= 1; g--) {
-        (function (g) {
-          var li = el("li", "grau"), pode = g >= meu, b = el("button", "grau__btn");
-          b.type = "button";
-          var f = el("span", "faixa faixa--" + g); f.setAttribute("aria-hidden", "true"); b.appendChild(f);
-          b.appendChild(el("span", "grau__nome", nomeGrau(g)));
-          if (FAIXAS[g][1] && g !== 10) { var z = el("span", "zh grau__zh", FAIXAS[g][1]); z.lang = "zh"; b.appendChild(z); }
-          if (!pode) { b.disabled = true; b.appendChild(el("span", "grau__tranca", "Bloqueado")); }
-          else b.addEventListener("click", function () { abre(g, true); });
-          li.appendChild(b); cascata.appendChild(li);
-        })(g);
-      }
-      var tela = $("#grade-tela"), vazio = $("#grade-vazia"), titulo = $("#grade-titulo"), ant = $("#grade-ant"), prox = $("#grade-prox"), folha = $("#folha");
-      function abre(g, rola) {
-        atual = g;
-        $$(".grau__btn", cascata).forEach(function (b, i) { b.setAttribute("aria-current", topo - i === g ? "true" : "false"); });
-        titulo.textContent = nomeGrau(g) + (FAIXAS[g][1] && g !== 10 ? " (" + FAIXAS[g][1] + ")" : "");
-        ant.hidden = g === topo;
-        prox.hidden = !(g - 1 >= 1 && g - 1 >= meu);
-        folha.hidden = false;
-        if (!calmo) { folha.classList.remove("vira"); void folha.offsetWidth; folha.classList.add("vira"); }
-        desenhaGrade(GR[g]);
-        if (rola) folha.scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "start" });
-      }
-      ant.addEventListener("click", function () { if (atual < topo) abre(atual + 1, true); });
-      prox.addEventListener("click", function () { if (atual - 1 >= meu) abre(atual - 1, true); });
-      /* a grade é desenhada como imagem (canvas), para não poder ser selecionada nem copiada */
-      function desenhaGrade(dado) {
-        var info = $("#grade-info");
-        if (!dado) { tela.hidden = true; vazio.hidden = false; info.textContent = ""; return; }
-        tela.hidden = false; vazio.hidden = true;
-        info.textContent = (dado.tempo ? "Tempo de treino: " + dado.tempo + ". " : "") + dado.itens.length + " técnicas (" + dado.itens.filter(function (i) { return i[4] === "o"; }).length + " do currículo obrigatório).";
-        var W = Math.min(tela.parentElement.clientWidth, 980), Dp = Math.min(devicePixelRatio || 1, 2), c = tela.getContext("2d");
-        var estreito = W < 560, fs = estreito ? 13 : 15, lh = fs * 1.35, pad = 12;
-        var cols = estreito ? [0, .36, 1] : [0, .3, .84, 1], cab = estreito ? ["Bloco", "Técnica"] : ["Bloco de técnica", "Técnica", "Grade"];
-        var fonte = function (p) { return (p || "") + " " + fs + "px 'Albert Sans', 'Noto Serif SC', sans-serif"; };
-        c.font = fonte();
-        function quebra(txt, larg) { var out = [], linha = ""; String(txt).split(/(\s+)/).forEach(function (p) { var t = linha + p; if (c.measureText(t).width > larg && linha.trim()) { out.push(linha.trim()); linha = p.trimStart(); } else linha = t; }); if (linha.trim()) out.push(linha.trim()); return out.length ? out : [""]; }
-        var linhas = dado.itens.map(function (it) {
-          var cel = [[it[0], it[1] ? "(" + it[1] + ")" : ""], [it[2], it[3] ? "(" + it[3] + ")" : ""]];
-          if (!estreito) cel.push([it[4] === "o" ? "Obrigatório" : "Eletivo"]);
-          var qs = cel.map(function (cc, k) { var larg = (cols[k + 1] - cols[k]) * W - pad * 2, r = []; cc.forEach(function (t) { if (t) r = r.concat(quebra(t, larg)); }); return r; });
-          return { qs: qs, h: Math.max.apply(null, qs.map(function (q) { return q.length; })) * lh + pad * 1.4, tipo: it[4] };
-        });
-        var H = 46 + linhas.reduce(function (s, l) { return s + l.h; }, 0) + 8;
-        tela.width = Math.round(W * Dp); tela.height = Math.round(H * Dp); tela.style.width = W + "px"; tela.style.height = H + "px";
-        c.setTransform(Dp, 0, 0, Dp, 0, 0); c.fillStyle = "#FBF8F1"; c.fillRect(0, 0, W, H);
-        c.fillStyle = "#2F6B46"; c.fillRect(0, 0, W, 40); c.fillStyle = "#FBF8F1"; c.font = fonte("700"); c.textBaseline = "middle";
-        cab.forEach(function (t, k) { c.fillText(t, cols[k] * W + pad, 20); });
-        var y = 46; c.textBaseline = "top";
-        linhas.forEach(function (l, i) {
-          c.fillStyle = l.tipo === "o" ? (i % 2 ? "#F4EEE2" : "#FBF8F1") : (i % 2 ? "#EAF0E4" : "#F1F5EC"); c.fillRect(0, y - 4, W, l.h);
-          l.qs.forEach(function (q, k) { q.forEach(function (t, j) { c.fillStyle = j === 0 && k < 2 ? "#2A332E" : "#5B5F58"; c.font = fonte(j === 0 && k < 2 ? "600" : ""); c.fillText(t, cols[k] * W + pad, y + 4 + j * lh); }); });
-          y += l.h; c.fillStyle = "#CFC6B2"; c.fillRect(0, y - 5, W, 1);
-        });
-        /* marca d'água com o nome do aluno */
-        c.save(); c.globalAlpha = .07; c.fillStyle = "#2A332E"; c.font = "700 " + (estreito ? 18 : 24) + "px 'Albert Sans', sans-serif"; c.translate(W / 2, H / 2); c.rotate(-.5);
-        for (var yy = -H; yy < H; yy += 120) for (var xx = -W; xx < W; xx += 420) c.fillText(U.nome + " · Tang Lang Dao", xx, yy);
+    var telas = $("#grade-telas"), vazio = $("#grade-vazia"), carregando = $("#grade-carregando"), titulo = $("#grade-titulo"), ant = $("#grade-ant"), prox = $("#grade-prox"), folha = $("#folha");
+    function abre(g, rola) {
+      atual = g;
+      $$(".grau__btn", cascata).forEach(function (b, i) { b.setAttribute("aria-current", topo - i === g ? "true" : "false"); });
+      titulo.textContent = nomeGrau(g) + (FAIXAS[g][1] && g !== 10 ? " (" + FAIXAS[g][1] + ")" : "");
+      ant.hidden = g === topo;
+      prox.hidden = !(g - 1 >= 1 && g - 1 >= meu);
+      folha.hidden = false;
+      if (!calmo) { folha.classList.remove("vira"); void folha.offsetWidth; folha.classList.add("vira"); }
+      telas.textContent = ""; vazio.hidden = true; carregando.hidden = false; $("#grade-info").textContent = "";
+      carrega(g).then(function (imgs) { if (atual !== g) return; carregando.hidden = true; desenhaGrade(imgs); })
+        .catch(function (erro) { if (atual !== g) return; carregando.hidden = true; if (erro && erro.message === "sessao") return sair("expirou"); vazio.hidden = false; });
+      if (rola) folha.scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "start" });
+    }
+    function carrega(g) {
+      if (cacheImg[g]) return Promise.resolve(cacheImg[g]);
+      var s = sessao(); if (!s) return Promise.reject(new Error("sessao"));
+      return servidor({ acao: "grade", token: s.token, m: m, g: g }, 30000).then(function (r) {
+        if (!r || !r.ok) throw new Error(r && r.erro === "sessao" ? "sessao" : "falhou");
+        return Promise.all(r.imagens.map(function (b64) { return new Promise(function (ok, falha) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = falha; im.src = "data:image/png;base64," + b64; }); }));
+      }).then(function (imgs) { if (!imgs.length) throw new Error("vazia"); cacheImg[g] = imgs; return imgs; });
+    }
+    ant.addEventListener("click", function () { if (atual < topo) abre(atual + 1, true); });
+    prox.addEventListener("click", function () { if (atual - 1 >= meu) abre(atual - 1, true); });
+    /* cada página da grade vira um canvas com marca d'água: não dá para selecionar, arrastar ou salvar como imagem pelo menu */
+    function desenhaGrade(imgs) {
+      telas.textContent = "";
+      var W = Math.min(telas.clientWidth || telas.parentElement.clientWidth, 1100), Dp = Math.min(devicePixelRatio || 1, 2);
+      imgs.forEach(function (im, i) {
+        var H = Math.round(W * im.naturalHeight / im.naturalWidth), cv = el("canvas", "grade-pagina"), c = cv.getContext("2d");
+        cv.width = Math.round(W * Dp); cv.height = Math.round(H * Dp); cv.style.width = W + "px"; cv.style.height = H + "px";
+        cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "Grade de " + nomeGrau(atual) + ", página " + (i + 1) + " de " + imgs.length + ".");
+        c.setTransform(Dp, 0, 0, Dp, 0, 0); c.imageSmoothingQuality = "high"; c.drawImage(im, 0, 0, W, H);
+        c.save(); c.globalAlpha = .08; c.fillStyle = "#2A332E"; c.font = "700 " + (W < 560 ? 16 : 22) + "px 'Albert Sans', sans-serif"; c.translate(W / 2, H / 2); c.rotate(-.5);
+        for (var yy = -H; yy < H; yy += 110) for (var xx = -W; xx < W; xx += 400) c.fillText(S.nome + " · Tang Lang Dao", xx, yy);
         c.restore();
-        tela.setAttribute("aria-label", "Grade de " + nomeGrau(atual) + ", " + dado.itens.length + " técnicas.");
-      }
-      addEventListener("resize", function () { if (atual) desenhaGrade(GR[atual]); });
-      /* bloqueios contra cópia (não impedem foto da tela) */
-      var area = $(".aula");
-      ["copy", "cut", "contextmenu", "dragstart", "selectstart"].forEach(function (ev) { area.addEventListener(ev, function (e) { e.preventDefault(); }); });
-      addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && /^[cpsua]$/i.test(e.key)) e.preventDefault(); });
-      abre(meu, false);
-    }
-
-    if (AREA === "admin") {
-      if (!U.admin) { location.href = "aulas-modalidade.html"; return; }
-      var corpo = $("#tabela-cad"), form = $("#form-cad"), msg = $("#msg-cad"), editando = null;
-      function linhaGrau(g, mx) { return g ? g + (g === 10 ? "ª" : "º") + " grau" : "—"; }
-      function tabelaCad() {
-        var l2 = ler() || []; corpo.textContent = "";
-        l2.forEach(function (c2, i) {
-          var tr = el("tr");
-          [c2.nome, c2.email, c2.login, c2.arte === "kf" ? "Kung Fu" : c2.arte === "tc" ? "Tai Chi" : "Kung Fu e Tai Chi", linhaGrau(c2.kf), linhaGrau(c2.tc)].forEach(function (v) { tr.appendChild(el("td", null, v)); });
-          var td = el("td", "acoes"), be = el("button", "filtro", "Editar"), bx = el("button", "filtro filtro--perigo", "Excluir");
-          be.type = bx.type = "button";
-          be.addEventListener("click", function () { preenche(c2); });
-          bx.addEventListener("click", function () {
-            if (c2.login === U.login) { msg.textContent = "Você não pode excluir o próprio cadastro enquanto está conectado."; return; }
-            if (!confirm("Excluir o cadastro de " + c2.nome + "?")) return;
-            var l3 = (ler() || []).filter(function (x) { return x.login !== c2.login; }); grava(l3); tabelaCad(); msg.textContent = "Cadastro de " + c2.nome + " excluído.";
-          });
-          td.appendChild(be); td.appendChild(bx); tr.appendChild(td); corpo.appendChild(tr);
-        });
-      }
-      function preenche(c2) {
-        editando = c2 ? c2.login : null;
-        form.nome.value = c2 ? c2.nome : ""; form.email.value = c2 ? c2.email : ""; form.login.value = c2 ? c2.login : ""; form.senha.value = "";
-        form.arte.value = c2 ? c2.arte : "kf"; form.kf.value = c2 && c2.kf ? c2.kf : ""; form.tc.value = c2 && c2.tc ? c2.tc : "";
-        form.admin.checked = !!(c2 && c2.admin);
-        form.senha.required = !c2; $("#t-form-cad").textContent = c2 ? "Editar cadastro de " + c2.nome : "Novo cadastro";
-        $("#cancelar-cad").hidden = !c2; ajustaGraus(); form.nome.focus();
-      }
-      function ajustaGraus() { var a = form.arte.value; form.kf.disabled = a === "tc"; form.tc.disabled = a === "kf"; if (a === "tc") form.kf.value = ""; if (a === "kf") form.tc.value = ""; }
-      form.arte.addEventListener("change", ajustaGraus);
-      $("#cancelar-cad").addEventListener("click", function () { preenche(null); msg.textContent = ""; });
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var l2 = ler() || [], login = form.login.value.trim().toLowerCase();
-        if (l2.some(function (x) { return x.login === login && x.login !== editando; })) { msg.textContent = "Já existe um cadastro com o login " + login + "."; return; }
-        var arte = form.arte.value, kf = arte === "tc" ? null : +form.kf.value || null, tc = arte === "kf" ? null : +form.tc.value || null;
-        if ((arte !== "tc" && !kf) || (arte !== "kf" && !tc)) { msg.textContent = "Informe a graduação de cada modalidade praticada."; return; }
-        var base = editando ? l2.filter(function (x) { return x.login === editando; })[0] : {};
-        var novo = Object.assign({}, base, { nome: form.nome.value.trim(), email: form.email.value.trim(), login: login, arte: arte, kf: kf, tc: tc, admin: form.admin.checked });
-        var pronto = form.senha.value ? (function () { novo.sal = sal(); return hash(novo.sal + form.senha.value).then(function (h) { novo.hash = h; }); })() : Promise.resolve();
-        pronto.then(function () {
-          if (editando) l2 = l2.map(function (x) { return x.login === editando ? novo : x; }); else l2.push(novo);
-          grava(l2);
-          if (editando === U.login && login !== U.login) { S.login = login; salvaSessao(S); }
-          msg.textContent = (editando ? "Cadastro atualizado: " : "Cadastro criado: ") + novo.nome + ".";
-          preenche(null); tabelaCad();
-        });
+        telas.appendChild(cv);
       });
-      $("#restaurar").addEventListener("click", function () {
-        if (!confirm("Apagar todos os cadastros deste navegador e voltar aos exemplos?")) return;
-        try { localStorage.removeItem(CHAVE); } catch (e2) {}
-        cadastros().then(function () { sair(""); });
-      });
-      preenche(null); tabelaCad();
+      $("#grade-info").textContent = imgs.length > 1 ? imgs.length + " páginas." : "";
     }
-  });
+    addEventListener("resize", function () { if (atual && cacheImg[atual]) desenhaGrade(cacheImg[atual]); });
+    /* bloqueios contra cópia (não impedem foto da tela) */
+    var area = $(".aula");
+    ["copy", "cut", "contextmenu", "dragstart", "selectstart"].forEach(function (ev) { area.addEventListener(ev, function (e) { e.preventDefault(); }); });
+    addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && /^[cpsua]$/i.test(e.key)) e.preventDefault(); });
+    abre(meu, false);
+  }
 })();

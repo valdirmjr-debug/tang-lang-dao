@@ -23,6 +23,7 @@
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 5.5h18v13H3zM3.6 6.2 12 13l8.4-6.8"/></symbol>
   <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v2.7c-1.4.1-2.6-.3-3.9-1.1v5.5c0 3.4-2.4 5.9-5.8 5.9a5.6 5.6 0 0 1-5.6-5.7c0-3.6 3.2-6.2 6.8-5.5v2.8c-1.8-.5-3.8.6-3.8 2.6 0 1.6 1.2 2.8 2.7 2.8 1.6 0 2.8-1.1 2.8-3.1V3Z"/></symbol>
   <symbol id="i-abre" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M6 9l6 6 6-6"/></symbol>
 </svg>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -34,7 +35,7 @@
     <li><a href="sobre.html">Sobre Nós</a></li>
     <li><a href="locais.html">Locais de Treino</a></li>
     <li class="nav__grupo"><a href="modalidades.html">Modalidades</a><button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-modalidades"><svg aria-hidden="true"><use href="#i-abre"/></svg><span class="so-leitor">Abrir submenu de Modalidades</span></button>
-      <ul class="nav__sub" id="sub-modalidades"><li><a href="kung-fu.html">Kung Fu</a></li><li><a href="tai-chi.html">Tai Chi</a></li></ul></li>
+      <ul class="nav__sub" id="sub-modalidades"><li><a href="kung-fu.html">Kung Fu</a></li><li><a href="tai-chi.html">Tai Chi</a></li><li><a href="danca-do-leao.html">Dança do Leão</a></li></ul></li>
     <li><a href="genealogia.html">Genealogia</a></li>
     <li class="nav__grupo"><a href="portal.html">Portal do Aluno</a><button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-portal"><svg aria-hidden="true"><use href="#i-abre"/></svg><span class="so-leitor">Abrir submenu de Portal do Aluno</span></button>
       <ul class="nav__sub" id="sub-portal"><li><a href="alunos.html">Lista de Alunos</a></li><li><a href="hall-da-fama.html">Hall da Fama</a></li><li><a href="aulas.html">Acesso às Aulas</a></li></ul></li>
@@ -42,7 +43,7 @@
   </ul>
 </header>
 <main id="conteudo">
-<section class="capa"><canvas class="capa__tela" aria-hidden="true"></canvas><h1>Corpo Docente</h1><p class="capa__zh zh" lang="zh" aria-hidden="true">老师</p></section>
+<section class="capa"><canvas class="capa__tela" data-escala=".7" aria-hidden="true"></canvas><h1>Corpo Docente</h1><p class="capa__zh zh" lang="zh" aria-hidden="true">老师</p></section>
 <section class="secao mestre mestre--caio" id="caio">
   <img src="assets/img/caio.jpg" width="1200" height="799" alt="Shifu Caio Petrelis em postura de Kung Fu com a perna esquerda erguida, no salão do instituto, com lanternas vermelhas e armas na parede">
   <div>
@@ -75,13 +76,17 @@
     <p class="grande">Após um período de quase 10 anos de muito esforço, dedicação e economia, Caio Petrelis realiza seu grande sonho: inaugurar seu próprio espaço em <b>17/08/2025</b>.</p>
     <p>A abertura foi marcada por uma cerimônia especial com a tradicional Dança do Leão, simbolizando não apenas uma nova conquista, mas também o compromisso de preservar, valorizar e divulgar a cultura chinesa, especialmente o Kung Fu Tradicional.</p>
   </div>
-  <div class="galeria galeria--inauguracao">
-    <figure><img src="assets/img/inauguracao-3.jpg" width="674" height="1200" loading="lazy" alt="Foto de grupo na inauguração: alunos, professores, convidados e os dois leões da Dança do Leão reunidos no salão do instituto"></figure>
-    <figure><img src="assets/img/inauguracao-1.jpg" width="675" height="1200" loading="lazy" alt="Apresentação da Dança do Leão no tatame verde do instituto, com o público sentado ao fundo"></figure>
-    <figure><img src="assets/img/inauguracao-2.jpg" width="898" height="1200" loading="lazy" alt="Professores e convidados posam entre um leão preto e um leão branco da Dança do Leão"></figure>
-    <figure><img src="assets/img/inauguracao-4.jpg" width="900" height="1200" loading="lazy" alt="Dois praticantes em uniforme tradicional, um sentado de azul e outro em pé de verde, no salão do instituto"></figure>
-    <figure><img src="assets/img/inauguracao-5.jpg" width="900" height="1200" loading="lazy" alt="O salão vazio do instituto, com tatame verde, paredes laranja e brancas, lanternas vermelhas e armas na parede"></figure>
-    <figure><img src="assets/img/inauguracao-6.jpg" width="1200" height="799" loading="lazy" alt="Fachada do instituto em Taipas com o logo e a palavra Kung Fu"></figure>
+  <div class="galeria-trios">
+    <div class="galeria-trio">
+      <figure style="--r:0.562"><img src="assets/img/inauguracao-3.jpg" width="674" height="1200" loading="lazy" alt="Foto de grupo na inauguração: alunos, professores, convidados e os dois leões da Dança do Leão reunidos no salão do instituto"></figure>
+      <figure style="--r:0.563"><img src="assets/img/inauguracao-1.jpg" width="675" height="1200" loading="lazy" alt="Apresentação da Dança do Leão no tatame verde do instituto, com o público sentado ao fundo"></figure>
+      <figure style="--r:0.748"><img src="assets/img/inauguracao-2.jpg" width="898" height="1200" loading="lazy" alt="Professores e convidados posam entre um leão preto e um leão branco da Dança do Leão"></figure>
+    </div>
+    <div class="galeria-trio">
+      <figure style="--r:0.750"><img src="assets/img/inauguracao-4.jpg" width="900" height="1200" loading="lazy" alt="Dois praticantes em uniforme tradicional, um sentado de azul e outro em pé de verde, no salão do instituto"></figure>
+      <figure style="--r:0.750"><img src="assets/img/inauguracao-5.jpg" width="900" height="1200" loading="lazy" alt="O salão vazio do instituto, com tatame verde, paredes laranja e brancas, lanternas vermelhas e armas na parede"></figure>
+      <figure style="--r:1.502"><img src="assets/img/inauguracao-6.jpg" width="1200" height="799" loading="lazy" alt="Fachada do instituto em Taipas com o logo e a palavra Kung Fu"></figure>
+    </div>
   </div>
   <div class="legado__texto">
     <p>Com muito trabalho e dedicação à divulgação das artes marciais, o Instituto começou a conquistar reconhecimento no meio marcial, sendo convidado por diferentes ligas e organizações para participar de competições e apresentar o trabalho desenvolvido com seus alunos.</p>
@@ -149,6 +154,7 @@
       <li><a href="modalidades.html">Modalidades</a></li>
       <li class="rodape__sub"><a href="kung-fu.html">Kung Fu</a></li>
       <li class="rodape__sub"><a href="tai-chi.html">Tai Chi</a></li>
+      <li class="rodape__sub"><a href="danca-do-leao.html">Dança do Leão</a></li>
       <li><a href="genealogia.html">Genealogia</a></li>
       <li><a href="portal.html">Portal do Aluno</a></li>
       <li><a href="professores.html">Corpo Docente</a></li>

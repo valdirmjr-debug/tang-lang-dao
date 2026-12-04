@@ -686,3 +686,198 @@ blockquote { margin: 1rem 0; font: 500 clamp(1.25rem, 2.2vw, 1.75rem)/1.35 var(-
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 .pg-aula .zap { display: none; }
+
+/* ===================== SiteCaio6 ===================== */
+.nav .nav__sub a { color: var(--tinta); }
+.modalidades__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.modalidade b { font-size: clamp(2rem, 4.4vw, 4.4rem); }
+
+/* O que mais te atrai: subtexto só na opção escolhida */
+.caminho { display: grid; gap: .25rem; }
+.caminho__sub { display: none; font: 500 clamp(.95rem, 1.25vw, 1.0625rem)/1.35 var(--corpo); color: var(--tinta); }
+.caminho[aria-pressed="true"] .caminho__sub { display: block; }
+@media (prefers-reduced-motion: no-preference) { .caminho[aria-pressed="true"] .caminho__sub { animation: surge-sub .45s var(--vai); } }
+@keyframes surge-sub { from { opacity: 0; translate: 0 -.35rem; } }
+
+/* Tai Chi: Fundamentos e caixas de movimentos */
+.fundamentos { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-top: clamp(2rem, 4vw, 3rem); border-top: 2px solid var(--tinta); }
+.fundamentos__texto { display: grid; gap: 1.1rem; align-content: center; }
+.fundamentos h3 { font-size: clamp(1.6rem, 3vw, 2.75rem); color: var(--verde-esc); }
+.movs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.mov { appearance: none; border: 2px solid var(--tinta); background: var(--papel); color: var(--tinta); padding: .75rem .5rem .65rem; display: grid; justify-items: center; align-content: start; gap: .15rem; cursor: pointer; text-align: center; font: inherit; transition: background-color .25s, color .25s, transform .35s var(--vai); }
+.mov .zh { font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.15; color: var(--verde-esc); transition: color .25s; }
+.mov small { font-weight: 600; font-size: .875rem; }
+.mov b { font-size: .9375rem; line-height: 1.2; }
+.mov:hover { transform: translateY(-2px); }
+.mov[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+.mov[aria-pressed="true"] .zh { color: var(--sol); }
+
+/* Dança do Leão */
+.trajetoria--leao { background: var(--pessego); }
+.trajetoria--leao .btns { margin-top: 1.75rem; }
+.leao__palco { position: relative; width: 100%; aspect-ratio: 16 / 10; }
+.leao__palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.grade .leao { background: #F2CFC8; color: #7D1F1A; }
+.legenda .leao { background: #F2CFC8; }
+@media (min-width: 62.01rem) { .legenda { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* Locais: subtítulos */
+.local--inicio .local__sub { grid-column: 1 / -1; font-size: clamp(1.3rem, 2.2vw, 1.9rem); color: var(--verde-esc); margin-bottom: -1rem; }
+.local > .local__topo { grid-column: 1 / -1; color: var(--tinta); font-size: clamp(1.9rem, 4vw, 3.25rem); }
+
+/* Capas: Tai Chi 30% maior (Sobre Nós e Locais) */
+.capa__taichi--maior { width: min(47%, 31.2rem); }
+
+/* Tai Chi: Yin-Yang 25% menor */
+.yinyang__tela { width: 75%; justify-self: center; }
+
+/* Corpo Docente: Legado em trios, fotos inteiras */
+.galeria-trios { display: grid; gap: .6rem; width: 100%; }
+.galeria-trio { display: flex; gap: .6rem; align-items: flex-start; }
+.galeria-trio figure { margin: 0; flex: var(--r) 1 0; min-width: 0; overflow: hidden; background: var(--areia); }
+.galeria-trio img { width: 100%; height: auto; display: block; transition: scale .6s var(--vai); }
+.galeria-trio figure:hover img { scale: 1.03; }
+
+/* Página Dança do Leão */
+.capa--leao { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: end; gap: clamp(1rem, 3vw, 3rem); background: var(--pessego); padding-top: 6.5rem; }
+.capa--leao h1 { max-width: none; font-size: clamp(2.7rem, 7.5vw, 7.5rem); }
+.capa__texto { position: relative; z-index: 1; display: grid; gap: .75rem; padding-bottom: clamp(.5rem, 3vw, 2.5rem); }
+.capa__sub { font: 600 clamp(1.15rem, 2vw, 1.6rem) var(--corpo); color: var(--cinza); }
+.capa__sub .zh { color: var(--sol-esc); font-size: 1.7em; margin-right: .3em; vertical-align: -.12em; }
+.leitura--leao { max-width: 62rem; }
+.leitura h4 { font: 400 clamp(1.3rem, 2.2vw, 1.75rem)/1.2 var(--titulo); color: var(--sol-esc); }
+.conto { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: start; width: 100%; padding-top: 1.5rem; border-top: 2px solid var(--linha); }
+.conto > div { display: grid; gap: .8rem; }
+.conto figure, .vertente figure { margin: 0; display: grid; gap: .4rem; }
+.conto img, .vertente img { width: 100%; height: auto; }
+.conto figcaption, .vertente figcaption, .mapa-china figcaption { font-size: .875rem; color: var(--cinza); }
+.conto figcaption a, .vertente figcaption a { color: inherit; }
+.pontos { display: grid; gap: .6rem; padding-left: 1.2rem; margin: 0; }
+.pontos ul { margin: .5rem 0 0; display: grid; gap: .35rem; padding-left: 1.2rem; list-style: circle; }
+.vertentes { background: var(--areia); }
+.vertentes > h2 { font-size: clamp(1.9rem, 4vw, 3.25rem); color: var(--verde); }
+.vertentes > p { max-width: 60rem; }
+.vertentes__par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem); align-items: start; }
+.vertente { padding: clamp(1.25rem, 3vw, 2.25rem); display: grid; gap: 1.1rem; }
+.vertente--norte { background: var(--nevoa); }
+.vertente--sul { background: var(--pessego); }
+.vertente h3 { font-size: clamp(1.6rem, 3vw, 2.5rem); }
+.vertente h3 .zh { color: var(--sol-esc); }
+.vertente h3 small { font: 600 1rem var(--corpo); color: var(--cinza); }
+.instrumentos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; width: 100%; }
+.instrumentos li { background: var(--papel); border-top: 4px solid #8E2536; padding: 1rem 1.1rem 1.2rem; display: grid; gap: .4rem; align-content: start; font-size: 1rem; }
+.instrumentos .zh { font-size: 2.8rem; line-height: 1; color: #8E2536; }
+.instrumentos b { font: 400 1.35rem/1.2 var(--titulo); }
+.instrumentos small { font: 600 1rem var(--corpo); color: var(--cinza); margin-left: .2rem; }
+.cores-leao { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; width: 100%; }
+.cores-leao li { position: relative; display: grid; gap: .2rem; align-content: start; padding: 4.4rem .8rem .9rem; background: var(--papel); font-size: 1rem; }
+.cores-leao li::before { content: ""; position: absolute; inset: 0 0 auto; height: 3.6rem; background: var(--c); }
+.cores-leao .zh { font-size: 1.25rem; }
+.dimensoes { background: var(--tinta); color: var(--papel); }
+.dimensoes h2 { color: var(--sol); font-size: clamp(1.9rem, 4vw, 3.25rem); }
+.dimensoes__topo { display: grid; gap: 1rem; max-width: 56rem; }
+.dimensoes__palco { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.dimensoes__roda { position: relative; width: 100%; max-width: 30rem; aspect-ratio: 1; justify-self: center; }
+.dimensoes__roda svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dimensoes__aro { fill: none; stroke: rgb(251 248 241 / .25); stroke-width: 2; }
+.dimensoes__estrela { fill: none; stroke: var(--sol); stroke-width: 1.5; stroke-dasharray: 6 8; opacity: .65; }
+.dimensoes__miolo { fill: #8E2536; stroke: var(--sol); stroke-width: 3; }
+.dimensoes__zh { fill: #F9E7CF; font: 900 44px var(--zh); }
+@media (prefers-reduced-motion: no-preference) {
+  .dimensoes__estrela { animation: tracejado 14s linear infinite; }
+  .dimensoes__miolo { animation: pulsa 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes tracejado { to { stroke-dashoffset: -280; } }
+@keyframes pulsa { 50% { scale: 1.07; } }
+.dimensao { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; appearance: none; width: clamp(5.4rem, 9.5vw, 7rem); aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--papel); background: var(--tinta); color: var(--papel); display: grid; place-content: center; justify-items: center; gap: .15rem; padding: .4rem; font: 700 .8125rem/1.1 var(--corpo); text-align: center; cursor: pointer; transition: background-color .3s, color .3s, border-color .3s, scale .45s var(--vai); }
+.dimensao .zh { font-size: 1.8rem; line-height: 1; color: var(--sol); transition: color .3s; }
+.dimensao:hover { border-color: var(--sol); }
+.dimensao[aria-pressed="true"] { background: var(--sol); border-color: var(--sol); color: var(--tinta); scale: 1.12; }
+.dimensao[aria-pressed="true"] .zh { color: #8E2536; }
+.ciclo__paineis { list-style: none; margin: 0; padding: 0; display: grid; }
+.ciclo__paineis li { grid-area: 1 / 1; opacity: 0; visibility: hidden; translate: 1.5rem 0; transition: opacity .4s, translate .5s var(--vai), visibility .4s; font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.5; }
+.ciclo__paineis li.ativo { opacity: 1; visibility: visible; translate: 0 0; }
+.ciclo__paineis b { display: block; font: 400 clamp(1.5rem, 2.8vw, 2.3rem)/1.15 var(--titulo); color: var(--sol); margin-bottom: .6rem; }
+.dimensoes__fecho { max-width: 56rem; font-size: clamp(1.1rem, 1.6vw, 1.3rem); }
+
+/* Tai Chi: caixas dos estilos */
+.estilos-caixas { width: 100%; }
+.estilos-caixas__lista { list-style: none; margin: 0; padding: 0; display: flex; gap: .5rem; min-height: 17rem; }
+.estilo-caixa { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; background: var(--areia); border-top: 4px solid var(--tinta); transition: flex-grow .6s var(--vai), background-color .4s; overflow: hidden; }
+.estilo-caixa button { appearance: none; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; padding: 1rem 1rem .5rem; display: grid; gap: .2rem; align-content: start; }
+.estilo-caixa__n { font: 400 1.2rem var(--titulo); color: var(--sol-esc); }
+.estilo-caixa b { font: 400 clamp(1.1rem, 1.6vw, 1.45rem)/1.15 var(--titulo); overflow-wrap: anywhere; }
+.estilo-caixa .zh { color: var(--verde-esc); font-size: 1.05rem; }
+.estilo-caixa__txt { padding: 0 1rem 1.2rem; font-size: 1rem; line-height: 1.5; opacity: 0; transition: opacity .3s; min-width: 16rem; }
+.estilo-caixa:has([aria-pressed="true"]) { flex-grow: 2.2; background: var(--nevoa); border-top-color: var(--sol-esc); }
+.estilo-caixa:has([aria-pressed="true"]) .estilo-caixa__txt { opacity: 1; transition: opacity .5s .3s; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-surge] .estilo-caixa { opacity: 0; translate: 0 1.5rem; }
+  [data-surge].visto .estilo-caixa { opacity: 1; translate: 0 0; transition: opacity .5s calc(var(--i) * 120ms), translate .7s var(--vai) calc(var(--i) * 120ms), flex-grow .6s var(--vai), background-color .4s; }
+}
+
+/* Mapas da China */
+.mapa-china { margin: .5rem 0 1rem; width: 100%; display: grid; gap: .6rem; }
+.mapa-china svg { width: 100%; max-width: 46rem; justify-self: center; height: auto; max-height: 72svh; }
+.mapa__ponto text { paint-order: stroke; stroke: var(--fundo); stroke-width: 4px; stroke-linejoin: round; }
+.mapa__terra { fill: var(--areia); }
+.mapa__norte { fill: var(--verde); opacity: 0; transition: opacity 1s .9s; }
+.mapa__sul { fill: var(--sol-esc); opacity: 0; transition: opacity 1s .9s; }
+.mapa__contorno { fill: none; stroke: var(--tinta); stroke-width: 1.6; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s var(--vai); }
+.mapa__rio { fill: none; stroke: #5E86AD; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .75; transition: stroke-dashoffset 1.6s 1.2s ease-out; }
+.mapa__rio--divisa { stroke: #2A6496; stroke-width: 4.5; opacity: 1; }
+.mapa__fluxo { fill: none; stroke: #D7ECFA; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 4 9; opacity: 0; transition: opacity .6s 2.6s; }
+.visto .mapa__contorno, .visto .mapa__rio { stroke-dashoffset: 0; }
+.visto .mapa__norte, .visto .mapa__sul { opacity: .9; }
+.visto .mapa__fluxo { opacity: 1; animation: fluxo 1.6s linear infinite; }
+@keyframes fluxo { to { stroke-dashoffset: -26; } }
+.mapa__rotulo { opacity: 0; transition: opacity .6s 1.8s; }
+.visto .mapa__rotulo { opacity: 1; }
+.mapa__rotulo text { fill: var(--papel); font: 700 15px var(--corpo); text-anchor: middle; }
+.mapa__rotulo .mapa__zh { font: 900 28px var(--zh); }
+.mapa__rio-nome { fill: #F9F4EA; font: 700 12px var(--corpo); opacity: 0; transition: opacity .6s 2.4s; paint-order: stroke; stroke: #2A6496; stroke-width: 3px; }
+.visto .mapa__rio-nome { opacity: 1; }
+.mapa__ponto { opacity: 0; transition: opacity .6s calc(1.6s + var(--i) * .7s); }
+.visto .mapa__ponto { opacity: 1; }
+.mapa__alvo { fill: #8E2536; stroke: var(--papel); stroke-width: 2; }
+.mapa__onda { fill: none; stroke: #8E2536; stroke-width: 2; }
+.visto .mapa__onda { animation: onda 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes onda { from { scale: 1; opacity: .9; } to { scale: 4.5; opacity: 0; } }
+.mapa__linha { stroke: var(--tinta); stroke-width: 1.2; fill: none; }
+.mapa__ponto text { fill: var(--tinta); font: 700 13px var(--corpo); }
+.mapa__ponto .mapa__zh { font: 900 19px var(--zh); fill: #8E2536; }
+.mapa-china--origem .mapa__terra { fill: var(--nevoa); }
+
+@media (max-width: 62rem) {
+  .fundamentos, .conto, .vertentes__par, .dimensoes__palco, .capa--leao { grid-template-columns: minmax(0, 1fr); }
+  .modalidades__lista { grid-template-columns: minmax(0, 1fr); }
+  .yinyang__tela { max-width: 16.5rem; }
+  .instrumentos { grid-template-columns: minmax(0, 1fr); }
+  .cores-leao { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .estilos-caixas__lista { flex-direction: column; min-height: 0; }
+  .estilo-caixa { grid-template-rows: auto; }
+  .estilo-caixa__txt { min-width: 0; display: none; }
+  .estilo-caixa:has([aria-pressed="true"]) .estilo-caixa__txt { display: block; }
+  .ciclo__paineis { min-height: 9rem; }
+  .capa__taichi--maior { width: 60%; }
+}
+@media (max-width: 40rem) {
+  .movs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cores-leao { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .galeria-trio { flex-direction: column; }
+  .galeria-trio figure { flex: none; width: 100%; }
+  .dimensao { width: 4.6rem; font-size: .6875rem; }
+  .dimensao .zh { font-size: 1.4rem; }
+}
+
+/* Portal do Aluno (SiteCaio6) */
+.estrela { color: #C99A1C; font-size: 1.05em; line-height: 1; text-shadow: 0 0 1px rgb(0 0 0 / .4); }
+.tabuleta__estrela { margin-left: .35em; }
+.faixas-legenda .estrela { width: 1.6rem; text-align: center; font-size: 1.25rem; }
+.mod { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-items: center; }
+.mod > * { grid-column: 1; }
+.mod__icone { grid-column: 2; grid-row: 1 / span 3; width: clamp(5.5rem, 12vw, 9rem); height: auto; mix-blend-mode: multiply; }
+.login__ajuda { font-size: 1rem; color: var(--cinza); }
+.aula__carregando { padding: 2rem 1.25rem; font-weight: 600; }
+#grade-telas { display: grid; gap: 1rem; }
+.grade-pagina { display: block; max-width: 100%; height: auto; }

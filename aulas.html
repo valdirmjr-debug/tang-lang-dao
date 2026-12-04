@@ -23,6 +23,7 @@
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 5.5h18v13H3zM3.6 6.2 12 13l8.4-6.8"/></symbol>
   <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v2.7c-1.4.1-2.6-.3-3.9-1.1v5.5c0 3.4-2.4 5.9-5.8 5.9a5.6 5.6 0 0 1-5.6-5.7c0-3.6 3.2-6.2 6.8-5.5v2.8c-1.8-.5-3.8.6-3.8 2.6 0 1.6 1.2 2.8 2.7 2.8 1.6 0 2.8-1.1 2.8-3.1V3Z"/></symbol>
   <symbol id="i-abre" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M6 9l6 6 6-6"/></symbol>
 </svg>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -34,7 +35,7 @@
     <li><a href="sobre.html">Sobre Nós</a></li>
     <li><a href="locais.html">Locais de Treino</a></li>
     <li class="nav__grupo"><a href="modalidades.html">Modalidades</a><button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-modalidades"><svg aria-hidden="true"><use href="#i-abre"/></svg><span class="so-leitor">Abrir submenu de Modalidades</span></button>
-      <ul class="nav__sub" id="sub-modalidades"><li><a href="kung-fu.html">Kung Fu</a></li><li><a href="tai-chi.html">Tai Chi</a></li></ul></li>
+      <ul class="nav__sub" id="sub-modalidades"><li><a href="kung-fu.html">Kung Fu</a></li><li><a href="tai-chi.html">Tai Chi</a></li><li><a href="danca-do-leao.html">Dança do Leão</a></li></ul></li>
     <li><a href="genealogia.html">Genealogia</a></li>
     <li class="nav__grupo atual"><a href="portal.html">Portal do Aluno</a><button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-portal"><svg aria-hidden="true"><use href="#i-abre"/></svg><span class="so-leitor">Abrir submenu de Portal do Aluno</span></button>
       <ul class="nav__sub" id="sub-portal"><li><a href="alunos.html">Lista de Alunos</a></li><li><a href="hall-da-fama.html">Hall da Fama</a></li><li><a href="aulas.html" aria-current="page">Acesso às Aulas</a></li></ul></li>
@@ -42,32 +43,19 @@
   </ul>
 </header>
 <main id="conteudo">
-<section class="aula-topo">
-  <p class="prototipo" role="note"><b>Protótipo.</b> Esta área mostra como o acesso às aulas vai funcionar. Os cadastros ficam salvos só neste navegador e o conteúdo é o modelo de teste do PDF da grade. Para usar com alunos de verdade, o login precisa de um servidor (veja a sugestão de estrutura no arquivo PORTAL.md).</p>
-</section>
 <section class="secao login" aria-labelledby="t-login">
   <div class="login__texto">
     <span class="zh login__zh" lang="zh" aria-hidden="true">课程</span>
     <h1 id="t-login">Acesso às Aulas</h1>
-    <p class="grande">Entre com o login e a senha que o seu professor cadastrou para ver a grade da sua graduação.</p>
-    <details class="exemplos">
-      <summary>Logins de exemplo para testar</summary>
-      <ul>
-        <li><b>aluno.kungfu</b> / kungfu: Kung Fu, 6º grau</li>
-        <li><b>aluna.taichi</b> / taichi: Tai Chi, 9º grau</li>
-        <li><b>aluno.ambos</b> / ambos: Kung Fu 8º grau e Tai Chi 10ª grau</li>
-        <li><b>professor</b> / tld2026: professor, pode cadastrar alunos</li>
-      </ul>
-    </details>
+    <p class="grande">Entre com o login e a senha que o instituto cadastrou para você e veja a grade da sua graduação.</p>
   </div>
   <form class="login__caixa" id="form-login" autocomplete="on">
     <label for="login">Login</label>
     <input id="login" name="login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
     <label for="senha">Senha</label>
     <input id="senha" name="senha" type="password" autocomplete="current-password" required>
-    <label class="login__prof"><input type="checkbox" id="como-prof"> Entrar na área do professor</label>
-    <button class="btn btn--tinta" type="submit">Entrar</button>
-    <button class="login__esqueci" type="button" id="esqueci">Esqueci minha senha</button>
+    <button class="btn btn--tinta" type="submit" id="entrar">Entrar</button>
+    <p class="login__ajuda">Esqueceu o login ou a senha? Fale com o seu professor.</p>
     <p class="login__aviso" id="aviso-login" role="alert"></p>
   </form>
 </section>
@@ -99,6 +87,7 @@
       <li><a href="modalidades.html">Modalidades</a></li>
       <li class="rodape__sub"><a href="kung-fu.html">Kung Fu</a></li>
       <li class="rodape__sub"><a href="tai-chi.html">Tai Chi</a></li>
+      <li class="rodape__sub"><a href="danca-do-leao.html">Dança do Leão</a></li>
       <li><a href="genealogia.html">Genealogia</a></li>
       <li><a href="portal.html">Portal do Aluno</a></li>
       <li><a href="professores.html">Corpo Docente</a></li>
