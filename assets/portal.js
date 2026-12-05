@@ -19,7 +19,7 @@
         enquanto a planilha estiver compartilhada como leitura).
      3. Por último, os dados salvos em dados-alunos.js e dados-hall.js.
      Veja PORTAL.md e apps-script/Codigo.gs. */
-  var APPS_SCRIPT = "";
+  var APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbwAZ4pGHsNXSWuatGSq-nLPx0B6Xo8SBMNXQR3bsTOrfaUEa3LLDEckoPk_yih-0vUlwA/exec";
   var PLANILHA = "13XxGbYrXXgeMCqHQd-lh7T8QWEN1amcudW_s0VZ86bw";
 
   function comPrazo(ms) { var ctl = window.AbortController ? new AbortController() : null; return { sinal: ctl ? ctl.signal : undefined, t: ctl && setTimeout(function () { ctl.abort(); }, ms) }; }
