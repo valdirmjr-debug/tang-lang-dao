@@ -75,7 +75,8 @@ function entrar(login, senha) {
   if (falhas >= MAX_TENTATIVAS) return { ok: false, erro: "bloqueado" };
   var aluno = lerAba(ABA_ALUNOS).filter(function (a) { return minusculo(a["Login"]) && minusculo(a["Login"]) === minusculo(login); })[0];
   if (!aluno) { Utilities.sleep(500); return { ok: false, erro: "login" }; }
-  if (texto(aluno["Senha"]) !== texto(senha)) {
+  /* senha vazia na planilha nunca abre o acesso */
+  if (!texto(aluno["Senha"]) || texto(aluno["Senha"]) !== texto(senha)) {
     cache.put(chave, String(falhas + 1), 15 * 60);
     Utilities.sleep(500);
     return { ok: false, erro: "senha" };

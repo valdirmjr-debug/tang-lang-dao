@@ -883,3 +883,110 @@ blockquote { margin: 1rem 0; font: 500 clamp(1.25rem, 2.2vw, 1.75rem)/1.35 var(-
 .aula__carregando { padding: 2rem 1.25rem; font-weight: 600; }
 #grade-telas { display: grid; gap: 1rem; }
 .grade-pagina { display: block; max-width: 100%; height: auto; }
+
+/* ===================== SiteCaio7 ===================== */
+/* Títulos de capa 15% menores (Locais de Treino, Kung Fu) */
+.capa h1.h1--menor { font-size: clamp(2.3rem, 8.075vw, 7.65rem); }
+
+/* Início: 12 Princípios 15% menor; "Fundamentos" do Tai Chi com a mesma fonte e tamanho */
+#t-prin, .fundamentos h3 { font: 400 clamp(1.785rem, 4.59vw, 4.25rem)/1.04 var(--titulo); }
+/* Nome da modalidade sempre em uma linha ("Dança do Leão") */
+.modalidade b { font-size: clamp(1.7rem, 2.75vw, 3.1rem); white-space: nowrap; grid-column: 1 / -1; }
+.modalidade__icone, .modalidade__glifo { grid-row: 1 / span 1; align-self: end; }
+.modalidade__icone { width: clamp(3.75rem, 6.5vw, 6rem); }
+
+/* Tai Chi: textos do Yin e do Yang justificados */
+.yinyang__lado p:not(.yinyang__nome):not(.yinyang__par) { text-align: justify; hyphens: auto; }
+
+/* Kung Fu: os 18 mestres em lista */
+.mestres18 { margin: 0; padding-left: 1.2rem; columns: 2 16rem; column-gap: 2.5rem; }
+.mestres18 li { break-inside: avoid; margin-bottom: .2rem; }
+
+/* Portal: textos de abertura 30% menores */
+.grande.intro--menor { font-size: clamp(1rem, 1.47vw, 1.225rem); }
+
+/* Dança do Leão: abertura das vertentes no tamanho do texto corrido */
+.vertentes__lide { font-size: 1.125rem; line-height: 1.6; max-width: 60rem; }
+
+/* ---------- Flor de ameixeira (estilos de Tai Chi e dimensões do leão) ---------- */
+.flor-bloco { width: 100%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; margin-block: .5rem 1rem; }
+.flor { position: relative; width: 100%; max-width: 27rem; aspect-ratio: 1; justify-self: center; }
+.flor svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.flor__petala { transform-box: view-box; transform-origin: 200px 200px; --a: calc(var(--i) * 72deg); transition: translate .6s var(--vai), scale .8s var(--vai), opacity .5s; }
+.flor__petala.ativo { translate: calc(sin(var(--a)) * 9px) calc(cos(var(--a)) * -9px); }
+.flor__base { stroke: #E48C9C; stroke-width: 1.5; }
+.flor__cor { opacity: 0; transition: opacity .5s; }
+.flor__petala.ativo .flor__cor { opacity: 1; }
+.flor__veio { fill: none; stroke: rgb(142 37 54 / .16); stroke-width: 1.5; stroke-linecap: round; }
+.flor__petala.ativo .flor__veio { stroke: rgb(255 255 255 / .22); }
+.flor__estames { transform-box: view-box; transform-origin: 200px 200px; }
+.flor__estames line { stroke: #C98A2E; stroke-width: 1.6; }
+.flor__estames circle { fill: #F2C14E; }
+.flor__miolo { fill: #8E2536; }
+.flor__tempo { fill: none; stroke: #F2C14E; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--prog, 0) * 100); transform-box: view-box; transform-origin: 200px 200px; rotate: -90deg; }
+.flor__zh { fill: #FDE6EA; font: 900 38px var(--zh); }
+.flor__btn { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; width: 29%; aspect-ratio: 1; border-radius: 50%; appearance: none; border: 0; background: none; cursor: pointer; display: grid; place-content: center; justify-items: center; gap: .15rem; color: #6E1A29; font: 700 clamp(.8rem, 1.2vw, .98rem)/1.1 var(--corpo); text-align: center; transition: color .4s; }
+.flor__btn .zh { font-size: clamp(1.35rem, 2.4vw, 1.9rem); line-height: 1; color: #8E2536; transition: color .4s; }
+.flor__btn[aria-pressed="true"], .flor__btn[aria-pressed="true"] .zh { color: #fff; }
+.flor__btn:focus-visible { outline: 3px solid var(--tinta); outline-offset: -4px; }
+.flor-bloco--tc .ciclo__paineis b { color: #8E2536; }
+.flor-bloco--tc .ciclo__paineis b .zh { color: inherit; }
+.flor__paineis li { font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.55; }
+.dimensoes .flor { max-width: 30rem; }
+.dimensoes .flor__btn:focus-visible { outline-color: var(--sol); }
+@media (prefers-reduced-motion: no-preference) {
+  .flor__estames { animation: gira-flor 50s linear infinite; }
+  .js [data-surge] .flor__petala { opacity: 0; scale: .25; }
+  .js [data-surge].visto .flor__petala { opacity: 1; scale: 1; transition: translate .6s var(--vai), scale .9s var(--vai) calc(var(--i) * 110ms), opacity .5s calc(var(--i) * 110ms); }
+}
+@keyframes gira-flor { to { rotate: 360deg; } }
+
+/* ---------- Sobre Nós: cartões das subpáginas ---------- */
+.modalidade__glifo { grid-column: 2; grid-row: 1 / span 3; font-size: clamp(2.6rem, 5vw, 4.4rem); font-weight: 900; color: #8E2536; opacity: .85; line-height: 1; transition: rotate .5s var(--vai); }
+.modalidade:hover .modalidade__glifo { rotate: -6deg; }
+
+/* ---------- Corpo Docente em cascata ---------- */
+.docentes { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+.docentes .grande { max-width: 52rem; }
+.docentes__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1rem, 2vw, 1.5rem); max-width: 52rem; }
+.docente { background: var(--papel); border-left: 6px solid var(--sol-esc); padding: clamp(1.1rem, 2.5vw, 1.75rem) clamp(1.2rem, 3vw, 2.25rem); box-shadow: 0 .3rem 1.2rem rgb(42 51 46 / .08); }
+.docente__nome { font-size: clamp(1.5rem, 3vw, 2.4rem); color: var(--verde-esc); }
+.docente__titulo { display: block; font: 700 .95rem/1.2 var(--corpo); letter-spacing: .08em; text-transform: uppercase; color: var(--sol-esc); margin-bottom: .3rem; }
+.docente__ramos { list-style: none; margin: 1rem 0 0; padding: 0 0 0 1.1rem; display: grid; gap: .65rem; border-left: 2px solid var(--areia); }
+.docente__ramos li { position: relative; display: grid; gap: .1rem; font-size: 1.0625rem; }
+.docente__ramos li::before { content: ""; position: absolute; left: -1.1rem; top: .75em; width: .8rem; border-top: 2px solid var(--areia); }
+.docente__ramos b { font: 400 clamp(1.1rem, 1.8vw, 1.35rem)/1.2 var(--titulo); }
+.docente__ramos span { color: var(--cinza); }
+@media (prefers-reduced-motion: no-preference) {
+  .js .docentes__lista[data-surge] .docente { opacity: 0; translate: 0 -1.5rem; }
+  .js .docentes__lista[data-surge] .docente__ramos li { opacity: 0; translate: -1rem 0; }
+  .js .docentes__lista[data-surge].visto .docente { opacity: 1; translate: 0 0; transition: opacity .5s calc(var(--i) * 450ms), translate .7s var(--vai) calc(var(--i) * 450ms); }
+  .js .docentes__lista[data-surge].visto .docente__ramos li { opacity: 1; translate: 0 0; transition: opacity .45s calc(var(--i) * 450ms + 300ms + var(--j) * 160ms), translate .6s var(--vai) calc(var(--i) * 450ms + 300ms + var(--j) * 160ms); }
+}
+
+/* ---------- Rodapé em cascata ---------- */
+.rodape__nome span { display: block; }
+.rodape__nome .rodape__inst { font: 700 1rem/1.25 var(--corpo); letter-spacing: .02em; white-space: nowrap; }
+.rodape__nome .rodape__tld { font-size: clamp(1.4rem, 2.2vw, 1.75rem); line-height: 1.1; color: var(--verde-esc); }
+.rodape .cascata { gap: .55rem; }
+.cascata ul { margin: .45rem 0 .15rem .3rem; padding-left: .95rem; border-left: 2px solid rgb(165 83 27 / .35); }
+.cascata li { position: relative; }
+.cascata ul li::before { content: ""; position: absolute; left: -.95rem; top: .7em; width: .6rem; border-top: 2px solid rgb(165 83 27 / .35); }
+.cascata a { font-weight: 600; }
+.cascata__rotulo { display: block; font-weight: 700; }
+.cascata__info { display: block; color: var(--cinza); font-size: .9375rem; line-height: 1.45; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .rodape[data-surge] .cascata li { opacity: 0; translate: 0 -.6rem; }
+  .js .rodape[data-surge].visto .cascata li { opacity: 1; translate: 0 0; transition: opacity .45s calc(var(--i) * 140ms), translate .55s var(--vai) calc(var(--i) * 140ms); }
+}
+
+@media (max-width: 62rem) {
+  .flor-bloco { grid-template-columns: minmax(0, 1fr); }
+  .flor { max-width: 22rem; }
+  .flor__paineis { min-height: 12rem; }
+}
+@media (max-width: 40rem) {
+  .flor__btn { font-size: .72rem; }
+  .flor__btn .zh { font-size: 1.2rem; }
+  .flor__zh { font-size: 34px; }
+}

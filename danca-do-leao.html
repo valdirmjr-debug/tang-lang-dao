@@ -32,14 +32,14 @@
   <button class="nav__menu" type="button" aria-expanded="false">Menu</button>
   <ul class="nav__links">
     <li><a href="index.html">Início</a></li>
-    <li><a href="sobre.html">Sobre Nós</a></li>
+    <li class="nav__grupo"><a href="sobre.html">Sobre Nós</a><button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-sobre"><svg aria-hidden="true"><use href="#i-abre"/></svg><span class="so-leitor">Abrir submenu de Sobre Nós</span></button>
+      <ul class="nav__sub" id="sub-sobre"><li><a href="instituicao.html">Instituição</a></li><li><a href="historia.html">História</a></li><li><a href="professores.html">Corpo Docente</a></li></ul></li>
     <li><a href="locais.html">Locais de Treino</a></li>
     <li class="nav__grupo atual"><a href="modalidades.html">Modalidades</a><button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-modalidades"><svg aria-hidden="true"><use href="#i-abre"/></svg><span class="so-leitor">Abrir submenu de Modalidades</span></button>
       <ul class="nav__sub" id="sub-modalidades"><li><a href="kung-fu.html">Kung Fu</a></li><li><a href="tai-chi.html">Tai Chi</a></li><li><a href="danca-do-leao.html" aria-current="page">Dança do Leão</a></li></ul></li>
     <li><a href="genealogia.html">Genealogia</a></li>
     <li class="nav__grupo"><a href="portal.html">Portal do Aluno</a><button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-portal"><svg aria-hidden="true"><use href="#i-abre"/></svg><span class="so-leitor">Abrir submenu de Portal do Aluno</span></button>
       <ul class="nav__sub" id="sub-portal"><li><a href="alunos.html">Lista de Alunos</a></li><li><a href="hall-da-fama.html">Hall da Fama</a></li><li><a href="aulas.html">Acesso às Aulas</a></li></ul></li>
-    <li><a href="professores.html">Corpo Docente</a></li>
   </ul>
 </header>
 <main id="conteudo">
@@ -52,25 +52,25 @@
 </section>
 
 <article class="leitura leitura--leao">
-  <h2 id="t-intro">Dança do Leão Chinês (<span class="zh" lang="zh">舞狮</span> Wǔ shī): história, tradição, fundamentos e sua relação com as artes marciais</h2>
-  <p class="grande">A Dança do Leão Chinês, conhecida como <span class="zh" lang="zh">舞狮</span> (Wǔ shī), é uma das manifestações culturais mais tradicionais da China. Sua prática representa uma importante expressão da cultura chinesa, transmitida ao longo de gerações por meio de escolas tradicionais de Kung Fu, associações culturais e comunidades familiares, sendo usadas em festividades, celebrações religiosas, inaugurações e eventos comunitários.</p>
-  <p>Dentre as principais características dessa prática, temos: desenvolvimento de habilidades físicas, coordenação, equilíbrio, musicalidade, trabalho coletivo e preservação de conhecimentos históricos e simbólicos relacionados à cultura chinesa.</p>
+  <h2 id="t-intro">História, tradição e sua relação nas artes marciais</h2>
+  <p>A Dança do Leão Chinês, conhecida como <span class="zh" lang="zh">舞狮</span> (Wǔ shī), é uma das manifestações culturais mais tradicionais da China. Sua prática representa uma importante expressão da cultura chinesa, transmitida ao longo de gerações por meio de escolas tradicionais de Kung Fu, associações culturais e comunidades familiares, sendo usadas em festividades, celebrações religiosas, inaugurações e eventos comunitários.</p>
+  <p>Dentre as principais características dessa prática, temos: desenvolvimento de habilidades físicas, coordenação, equilíbrio, musicalidade, trabalho coletivo e preservação da história e simbólicos relacionados à cultura chinesa.</p>
 
-  <h2>Origem e desenvolvimento histórico</h2>
+  <h2>Origem e contexto histórico</h2>
   <h3>Contos populares</h3>
-  <p>Existem inúmeras histórias da origem do leão chinês que remonta na dança que atualmente existe hoje. Aqui, elencamos três principais:</p>
+  <p>Existem inúmeras histórias sobre a origem do leão chinês que remontam à dança como a conhecemos hoje. Aqui elencamos três principais, sendo elas:</p>
 
   <div class="conto">
     <div>
-      <h4>Budismo</h4>
-      <p>Na cultura budista, o leão (de cor azul ou dourada) é montado pelo Bodhisattva Manjushri (<span class="zh" lang="zh">文殊</span> Wén Shū), sendo representado como o protetor do Dharma.</p>
+      <h4>1 – Budismo</h4>
+      <p>Na cultura budista, o leão (de cor azul ou dourada) é montado pela divindade Bodhisattva Manjushri (também chamada de Wén Shū - <span class="zh" lang="zh">文殊</span>), sendo representado como o protetor do Dharma.</p>
     </div>
-    <figure><img src="assets/img/leao-manjushri.jpg" width="387" height="516" loading="lazy" alt="Pintura do Bodhisattva Manjushri, com uma espada flamejante erguida, montado em um leão azul entre nuvens"><figcaption>Fonte: <a href="https://www.instagram.com/p/DUcPUeEDAuP/" rel="noopener">instagram.com/p/DUcPUeEDAuP</a></figcaption></figure>
+    <figure><img src="assets/img/leao-manjushri.jpg" width="387" height="516" loading="lazy" alt="Pintura do Bodhisattva Manjushri, com uma espada flamejante erguida, montado em um leão azul entre nuvens"><figcaption>Fonte: página budismoes - <a href="https://www.instagram.com/p/DUcPUeEDAuP/" rel="noopener">instagram.com/p/DUcPUeEDAuP</a></figcaption></figure>
   </div>
 
   <div class="conto">
     <div>
-      <h4>Conto da Besta Nian (<span class="zh" lang="zh">年獸</span> Nián Shòu)</h4>
+      <h4>2 – Conto da Besta Nian (<span class="zh" lang="zh">年獸</span> Nián Shòu)</h4>
       <p>Segundo uma antiga narrativa popular associada à região de Foshan, na província de Guangdong, uma criatura misteriosa, conhecida como Besta Nian (<span class="zh" lang="zh">年兽</span> Nián Shòu), costumava aparecer durante a véspera do Ano-Novo Chinês.</p>
       <p>A criatura aterrorizava os vilarejos, destruindo plantações e atacando os animais domésticos. Com medo, os moradores se escondiam em suas casas, sem saber como enfrentar aquele ser.</p>
       <p>Até que um dos aldeões teve uma ideia: construir uma representação artificial de uma criatura assustadora, utilizando estruturas de bambu, papel e tecidos coloridos.</p>
@@ -83,7 +83,7 @@
 
   <div class="conto">
     <div>
-      <h4>Leão Quebrando a Formação de Elefantes</h4>
+      <h4>3 – Leão Quebrando a Formação de Elefantes</h4>
       <p>Durante o ano de 445 d.C., no período da Dinastia Liu Song (420–479), o exército chinês realizou uma expedição militar contra o reino de Lín Yì (<span class="zh" lang="zh">林邑</span>), localizado na região do atual Vietnã central.</p>
       <p>Durante os confrontos, o rei de Lín Yì mobilizou seu exército utilizando uma grande formação de elefantes protegidos por armaduras. A presença desses animais causou dificuldades às tropas chinesas, que encontravam resistência para avançar.</p>
       <p>Diante da situação, o general Zōng Què (<span class="zh" lang="zh">宗慤</span>) recordou que, segundo a tradição, o leão era um animal capaz de subjugar todas as outras feras.</p>
@@ -94,7 +94,7 @@
     <figure><img src="assets/img/leao-elefantes.jpg" width="362" height="349" loading="lazy" alt="Ilustração em preto e branco de um elefante de guerra coberto por armadura, montado por soldados e cercado por guerreiros com lanças e escudos"><figcaption>Fonte: <a href="https://www.meisterdrucke.com/similar/1580612.html" rel="noopener">meisterdrucke.com</a></figcaption></figure>
   </div>
 
-  <h3>Origem histórica</h3>
+  <h3>Contexto Histórico</h3>
   <ul class="pontos">
     <li>A origem exata da Dança do Leão ainda é objeto de discussão entre pesquisadores. Entretanto, existem registros históricos que demonstram a presença de representações de leões e manifestações artísticas relacionadas a esses animais na China há muitos séculos.</li>
     <li>Alguns estudos apontam possíveis antecedentes durante a Dinastia Han (206 a.C. – 220 d.C.), período em que a China estabeleceu relações comerciais e culturais com regiões da Ásia Central, por meio das quais o leão passou a ganhar maior presença no imaginário cultural chinês.</li>
@@ -103,19 +103,19 @@
 </article>
 
 <section class="secao vertentes" aria-labelledby="t-vert">
-  <h2 id="t-vert">As duas principais vertentes: Leão do Norte vs Leão do Sul</h2>
-  <p class="grande">A Dança do Leão chinesa possui duas grandes vertentes tradicionais: o Leão do Norte (<span class="zh" lang="zh">北狮</span> Běishī) e o Leão do Sul (<span class="zh" lang="zh">南狮</span> Nánshī). Embora ambas representem simbolicamente o leão, apresentam diferenças significativas em sua aparência, movimentação, equipamentos e formas de apresentação.</p>
+  <h2 id="t-vert">Leão do Norte (<span class="zh" lang="zh">北狮</span>) vs Leão do Sul (<span class="zh" lang="zh">南狮</span>)</h2>
+  <p class="vertentes__lide">A Dança do Leão chinesa possui duas grandes vertentes tradicionais: o Leão do Norte (<span class="zh" lang="zh">北狮</span> Běishī) e o Leão do Sul (<span class="zh" lang="zh">南狮</span> Nánshī). Embora ambas representem simbolicamente o leão, apresentam diferenças significativas em sua aparência, movimentação, equipamentos e formas de apresentação.</p>
   <div class="vertentes__par">
     <article class="vertente vertente--norte">
       <h3>Leão do Norte <span class="zh" lang="zh">北狮</span> <small>Běishī</small></h3>
       <ul class="pontos">
         <li>O Leão do Norte possui uma aparência mais próxima da representação naturalista de um leão, geralmente com o corpo revestido por tecidos e pelos volumosos.</li>
-        <li>Sua movimentação procura reproduzir comportamentos do animal, incluindo brincadeiras, saltos, deslocamentos e movimentos de interação entre os praticantes.</li>
+        <li>Sua movimentação procura reproduzir comportamentos do animal, incluindo brincadeiras, saltos, e interação entre os praticantes.</li>
         <li>Normalmente são apresentados em pares, sendo um macho e uma fêmea; a fêmea é identificada por um laço verde na cabeça e expressões nos movimentos.</li>
         <li>Entre suas principais características estão:
           <ul>
             <li>Movimentos de caráter lúdico e expressivo;</li>
-            <li>Movimentos que procuram reproduzir comportamentos naturais do animal.</li>
+            <li>Movimentos que procuram reproduzir comportamentos naturais do animal;</li>
             <li>Em determinadas apresentações, também são utilizadas plataformas, mesas e estruturas elevadas, exigindo dos praticantes força, agilidade, equilíbrio e coordenação.</li>
           </ul>
         </li>
@@ -154,27 +154,20 @@
 </section>
 
 <article class="leitura">
-  <h2>A relação entre a Dança do Leão e o Kung Fu</h2>
-  <ul class="pontos">
-    <li>Um dos aspectos mais interessantes da Dança do Leão é sua relação histórica com as artes marciais chinesas.</li>
-    <li>Especialmente na região de Guangdong, no Sul da China, a prática esteve profundamente associada às escolas tradicionais de Kung Fu, funcionando como uma extensão das atividades marciais e culturais dessas instituições.</li>
-    <li>Um estudo publicado em 2021, intitulado <i>Transmitida por meio das artes marciais: a tradição marcial da Dança do Leão de Guangdong e sua transmissão urbana e rural</i>, investiga justamente essa relação.</li>
-    <li>A pesquisa demonstra como as escolas de artes marciais, associações comunitárias e grupos tradicionais contribuíram para a preservação e transmissão da Dança do Leão.</li>
-    <li>Historicamente, a prática também desempenhou funções sociais importantes, permitindo que diferentes comunidades preservassem suas identidades culturais, estabelecessem vínculos entre seus integrantes e transmitissem conhecimentos de geração em geração.</li>
-    <li>Por esse motivo, não é incomum encontrar escolas tradicionais de Hung Gar, Choy Li Fut, Wing Chun e outros estilos do Sul que mantêm grupos próprios de Dança do Leão.</li>
-  </ul>
+  <h2>Relação entre Dança do Leão e o Kung Fu</h2>
+  <p>Um dos aspectos mais interessantes da Dança do Leão é sua relação histórica com as artes marciais chinesas.</p>
+  <p>Especialmente na região de Guangdong, no Sul da China, a prática esteve profundamente associada às escolas tradicionais de Kung Fu, funcionando como uma extensão das atividades marciais e culturais dessas instituições.</p>
+  <p>Um estudo publicado em 2021 pelo autor Xiè Zhōng Yuán (<span class="zh" lang="zh">谢中元</span>), intitulado <i>Transmitida por meio das artes marciais: a tradição marcial da Dança do Leão de Guangdong e sua transmissão urbana e rural</i>, investiga justamente essa relação. A pesquisa demonstra como as escolas de artes marciais, associações comunitárias e grupos tradicionais contribuíram para a preservação e transmissão da Dança do Leão.</p>
+  <p>Historicamente, a prática também desempenhou funções sociais importantes, permitindo que diferentes comunidades preservassem suas identidades culturais, estabelecessem vínculos entre seus integrantes e transmitissem conhecimentos de geração em geração.</p>
+  <p>Por esse motivo, não é incomum encontrar escolas tradicionais de Hung Gar, Choy Li Fut, Wing Chun e outros estilos do Sul que mantêm grupos próprios de Dança do Leão.</p>
 
-  <h2>A abertura marcial (<span class="zh" lang="zh">开桩</span> Kāi Zhuāng)</h2>
-  <ul class="pontos">
-    <li>Em determinadas tradições do Leão do Sul, as apresentações podem começar com uma sequência de técnicas de Kung Fu, conhecida como Kāi Zhuāng (<span class="zh" lang="zh">开桩</span>).</li>
-    <li>Antes de uma apresentação formal de dança do leão, os integrantes do grupo executam uma sequência de artes marciais, acompanhados por tambores e pratos. Isso serve para "tomar posse do espaço", prestar homenagens às divindades, aquecer o corpo e demonstrar ao público as habilidades fundamentais dos praticantes.</li>
-  </ul>
+  <h2>Abertura marcial (Kāi Zhuāng - <span class="zh" lang="zh">开桩</span>)</h2>
+  <p>Em determinadas tradições do Leão do Sul, as apresentações podem começar com uma sequência de técnicas de Kung Fu, conhecida como Kāi Zhuāng (<span class="zh" lang="zh">开桩</span>).</p>
+  <p>Antes de uma apresentação formal de dança do leão, os integrantes do grupo executam uma sequência de artes marciais, acompanhados por tambores e pratos. Isso serve para "tomar posse do espaço", prestar homenagens às divindades, aquecer o corpo e demonstrar ao público as habilidades fundamentais dos praticantes.</p>
 
-  <h2>Movimentos e fundamentos tradicionais</h2>
-  <ul class="pontos">
-    <li>A Dança do Leão não consiste simplesmente em reproduzir os movimentos de um animal. Existe um conjunto de sequências tradicionais que representa diferentes comportamentos, expressões e estados do leão.</li>
-    <li>Entre os movimentos encontrados nas tradições de Guangdong estão:</li>
-  </ul>
+  <h2>Movimentação e Fundamentos tradicionais</h2>
+  <p>A Dança do Leão não consiste simplesmente em reproduzir os movimentos do animal. Existe um conjunto de sequências tradicionais que representa diferentes comportamentos, expressões e estados do leão.</p>
+  <p>Entre os movimentos encontrados nas tradições de Guangdong estão:</p>
   <div class="rolar"><table class="dados">
     <thead><tr><th>Termo chinês</th><th>Pinyin</th><th>Significado</th></tr></thead>
     <tbody>
@@ -215,25 +208,36 @@
   <p>É importante observar que essas correspondências não são necessariamente universais. Os significados das cores e das características do leão podem variar conforme a região, a escola e a tradição transmitida.</p>
 </article>
 
-<section class="secao dimensoes" aria-labelledby="t-dim" data-ciclo="4">
+<section class="secao dimensoes" aria-labelledby="t-dim" data-ciclo="6" data-surge>
   <div class="dimensoes__topo">
-    <h2 id="t-dim">As cinco dimensões fundamentais da Dança do Leão</h2>
+    <h2 id="t-dim">As cinco dimensões da Dança do Leão</h2>
     <p class="grande">Considerando seus aspectos históricos, técnicos e culturais, podemos compreender a Dança do Leão a partir de cinco dimensões principais:</p>
   </div>
   <div class="dimensoes__palco">
-    <div class="dimensoes__roda">
+    <div class="flor flor--leao">
     <svg viewBox="0 0 400 400" aria-hidden="true">
-      <polygon class="dimensoes__aro" points="200,40 352,150 294,330 106,330 48,150"/>
-      <polygon class="dimensoes__estrela" points="200,40 294,330 48,150 352,150 106,330"/>
-      <circle class="dimensoes__miolo" cx="200" cy="208" r="58"/>
-      <text class="dimensoes__zh" x="200" y="226" text-anchor="middle">舞狮</text>
+      <defs>
+        <radialGradient id="fdl-rosa" cx="200" cy="200" r="160" gradientUnits="userSpaceOnUse"><stop offset=".2" stop-color="#EE9AAA"/><stop offset=".55" stop-color="#F7C6CF"/><stop offset="1" stop-color="#FDE6EA"/></radialGradient>
+        <radialGradient id="fdl-verm" cx="200" cy="200" r="160" gradientUnits="userSpaceOnUse"><stop offset=".2" stop-color="#6E1A29"/><stop offset=".6" stop-color="#A8253A"/><stop offset="1" stop-color="#C8394E"/></radialGradient>
+      </defs>
+      <g class="flor__petalas">
+        <g class="flor__petala ciclo__marca ativo" data-n="0" style="--i:0"><g transform="translate(200 200) rotate(0)"><path class="flor__base" d="M0,-34 C-72,-44 -98,-126 -44,-152 Q0,-136 44,-152 C98,-126 72,-44 0,-34 Z" fill="url(#fdl-rosa)"/><path class="flor__cor" d="M0,-34 C-72,-44 -98,-126 -44,-152 Q0,-136 44,-152 C98,-126 72,-44 0,-34 Z" fill="url(#fdl-verm)"/><path class="flor__veio" d="M0,-40 L0,-120"/></g></g>
+        <g class="flor__petala ciclo__marca" data-n="1" style="--i:1"><g transform="translate(200 200) rotate(72)"><path class="flor__base" d="M0,-34 C-72,-44 -98,-126 -44,-152 Q0,-136 44,-152 C98,-126 72,-44 0,-34 Z" fill="url(#fdl-rosa)"/><path class="flor__cor" d="M0,-34 C-72,-44 -98,-126 -44,-152 Q0,-136 44,-152 C98,-126 72,-44 0,-34 Z" fill="url(#fdl-verm)"/><path class="flor__veio" d="M0,-40 L0,-120"/></g></g>
+        <g class="flor__petala ciclo__marca" data-n="2" style="--i:2"><g transform="translate(200 200) rotate(144)"><path class="flor__base" d="M0,-34 C-72,-44 -98,-126 -44,-152 Q0,-136 44,-152 C98,-126 72,-44 0,-34 Z" fill="url(#fdl-rosa)"/><path class="flor__cor" d="M0,-34 C-72,-44 -98,-126 -44,-152 Q0,-136 44,-152 C98,-126 72,-44 0,-34 Z" fill="url(#fdl-verm)"/><path class="flor__veio" d="M0,-40 L0,-120"/></g></g>
+        <g class="flor__petala ciclo__marca" data-n="3" style="--i:3"><g transform="translate(200 200) rotate(216)"><path class="flor__base" d="M0,-34 C-72,-44 -98,-126 -44,-152 Q0,-136 44,-152 C98,-126 72,-44 0,-34 Z" fill="url(#fdl-rosa)"/><path class="flor__cor" d="M0,-34 C-72,-44 -98,-126 -44,-152 Q0,-136 44,-152 C98,-126 72,-44 0,-34 Z" fill="url(#fdl-verm)"/><path class="flor__veio" d="M0,-40 L0,-120"/></g></g>
+        <g class="flor__petala ciclo__marca" data-n="4" style="--i:4"><g transform="translate(200 200) rotate(288)"><path class="flor__base" d="M0,-34 C-72,-44 -98,-126 -44,-152 Q0,-136 44,-152 C98,-126 72,-44 0,-34 Z" fill="url(#fdl-rosa)"/><path class="flor__cor" d="M0,-34 C-72,-44 -98,-126 -44,-152 Q0,-136 44,-152 C98,-126 72,-44 0,-34 Z" fill="url(#fdl-verm)"/><path class="flor__veio" d="M0,-40 L0,-120"/></g></g>
+      </g>
+      <g class="flor__estames"><line x1="200.0" y1="160.0" x2="200.0" y2="132.0"/><circle cx="200.0" cy="132.0" r="3.6"/><line x1="212.4" y1="162.0" x2="218.5" y2="142.9"/><circle cx="218.5" cy="142.9" r="3.6"/><line x1="223.5" y1="167.6" x2="240.0" y2="145.0"/><circle cx="240.0" cy="145.0" r="3.6"/><line x1="232.4" y1="176.5" x2="248.5" y2="164.7"/><circle cx="248.5" cy="164.7" r="3.6"/><line x1="238.0" y1="187.6" x2="264.7" y2="179.0"/><circle cx="264.7" cy="179.0" r="3.6"/><line x1="240.0" y1="200.0" x2="260.0" y2="200.0"/><circle cx="260.0" cy="200.0" r="3.6"/><line x1="238.0" y1="212.4" x2="264.7" y2="221.0"/><circle cx="264.7" cy="221.0" r="3.6"/><line x1="232.4" y1="223.5" x2="248.5" y2="235.3"/><circle cx="248.5" cy="235.3" r="3.6"/><line x1="223.5" y1="232.4" x2="240.0" y2="255.0"/><circle cx="240.0" cy="255.0" r="3.6"/><line x1="212.4" y1="238.0" x2="218.5" y2="257.1"/><circle cx="218.5" cy="257.1" r="3.6"/><line x1="200.0" y1="240.0" x2="200.0" y2="268.0"/><circle cx="200.0" cy="268.0" r="3.6"/><line x1="187.6" y1="238.0" x2="181.5" y2="257.1"/><circle cx="181.5" cy="257.1" r="3.6"/><line x1="176.5" y1="232.4" x2="160.0" y2="255.0"/><circle cx="160.0" cy="255.0" r="3.6"/><line x1="167.6" y1="223.5" x2="151.5" y2="235.3"/><circle cx="151.5" cy="235.3" r="3.6"/><line x1="162.0" y1="212.4" x2="135.3" y2="221.0"/><circle cx="135.3" cy="221.0" r="3.6"/><line x1="160.0" y1="200.0" x2="140.0" y2="200.0"/><circle cx="140.0" cy="200.0" r="3.6"/><line x1="162.0" y1="187.6" x2="135.3" y2="179.0"/><circle cx="135.3" cy="179.0" r="3.6"/><line x1="167.6" y1="176.5" x2="151.5" y2="164.7"/><circle cx="151.5" cy="164.7" r="3.6"/><line x1="176.5" y1="167.6" x2="160.0" y2="145.0"/><circle cx="160.0" cy="145.0" r="3.6"/><line x1="187.6" y1="162.0" x2="181.5" y2="142.9"/><circle cx="181.5" cy="142.9" r="3.6"/></g>
+      <circle class="flor__miolo" cx="200" cy="200" r="44"/>
+      <circle class="flor__tempo" cx="200" cy="200" r="50" pathLength="100"/>
+      <text class="flor__zh" x="200" y="214" text-anchor="middle">舞狮</text>
     </svg>
-    <div class="dimensoes__nos" role="group" aria-label="Dimensões">
-      <button type="button" class="ciclo__item dimensao" style="--x:50%;--y:10%" aria-pressed="true" data-n="0"><span class="zh" lang="zh">武</span>Marcial</button>
-      <button type="button" class="ciclo__item dimensao" style="--x:88%;--y:37.5%" aria-pressed="false" data-n="1"><span class="zh" lang="zh">乐</span>Musical</button>
-      <button type="button" class="ciclo__item dimensao" style="--x:73.5%;--y:82.5%" aria-pressed="false" data-n="2"><span class="zh" lang="zh">演</span>Performática</button>
-      <button type="button" class="ciclo__item dimensao" style="--x:26.5%;--y:82.5%" aria-pressed="false" data-n="3"><span class="zh" lang="zh">礼</span>Ritualística</button>
-      <button type="button" class="ciclo__item dimensao" style="--x:12%;--y:37.5%" aria-pressed="false" data-n="4"><span class="zh" lang="zh">史</span>Histórica e institucional</button>
+    <div class="flor__botoes" role="group" aria-label="Dimensões">
+      <button type="button" class="ciclo__item flor__btn" style="--x:50%;--y:26%" aria-pressed="true" data-n="0"><span class="zh" lang="zh">武</span><span>Marcial</span></button>
+      <button type="button" class="ciclo__item flor__btn" style="--x:72.6%;--y:42.7%" aria-pressed="false" data-n="1"><span class="zh" lang="zh">乐</span><span>Musical</span></button>
+      <button type="button" class="ciclo__item flor__btn" style="--x:64%;--y:69.2%" aria-pressed="false" data-n="2"><span class="zh" lang="zh">演</span><span>Performática</span></button>
+      <button type="button" class="ciclo__item flor__btn" style="--x:36%;--y:69.2%" aria-pressed="false" data-n="3"><span class="zh" lang="zh">礼</span><span>Ritualística</span></button>
+      <button type="button" class="ciclo__item flor__btn" style="--x:27.4%;--y:42.7%" aria-pressed="false" data-n="4"><span class="zh" lang="zh">史</span><span>Histórica</span></button>
     </div>
     </div>
     <ul class="ciclo__paineis" aria-live="polite">
@@ -248,13 +252,6 @@
 </section>
 
 <article class="leitura">
-  <h2>Venha praticar</h2>
-  <p>As turmas de Dança do Leão acontecem às terças, quartas, quintas e aos sábados, às 11h, na Unidade Taipas.</p>
-  <div class="btns">
-    <a class="btn btn--tinta" href="https://wa.me/5511951577456?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Instituto%20Tang%20Lang%20Dao%20e%20quero%20aprender%20a%20Dan%C3%A7a%20do%20Le%C3%A3o."><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero aprender a dança do leão</a>
-    <a class="btn btn--linha" href="https://ig.me/m/tanglangdao" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Conversar no Instagram</a>
-  </div>
-
   <details class="fontes">
     <summary>Fontes e referências</summary>
     <ol>
@@ -282,37 +279,38 @@
   </details>
 </article>
 </main>
-<footer class="rodape">
+<footer class="rodape" data-surge>
   <div class="rodape__marca">
     <span class="selo selo--g"><img src="https://static.wixstatic.com/media/5f4d29_951caa1783c043dbb1a697215504dee0~mv2.png/v1/fill/w_280,h_280,al_c,q_90/marca.png" alt="" width="112" height="112" loading="lazy"></span>
-    <p class="rodape__nome">Instituto de Artes Marciais Tang Lang Dao<span class="zh" lang="zh">螳螂道武术协会</span></p>
+    <p class="rodape__nome"><span class="rodape__inst">Instituto de Artes Marciais</span><span class="rodape__tld">Tang Lang Dao</span><span class="zh" lang="zh">螳螂道武术协会</span></p>
   </div>
-  <div>
-    <h2>Unidade Taipas</h2>
-    <p>Estrada das Taipas, 3931<br>Jardim Alvina, São Paulo (SP)<br>02991-270</p>
-    <p><a href="https://wa.me/5511951577456?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Instituto%20Tang%20Lang%20Dao%20e%20quero%20saber%20mais%20sobre%20os%20treinos.">WhatsApp (11) 95157-7456</a></p>
-  </div>
-  <div>
-    <h2>Redes</h2>
-    <ul>
-      <li><a href="https://www.instagram.com/tanglangdao/" rel="noopener">Instagram</a></li>
-      <li><a href="https://www.tiktok.com/@institutotanglang" rel="noopener">TikTok</a></li>
-      <li><a href="mailto:institutotanglangdao@gmail.com">institutotanglangdao@gmail.com</a></li>
+  <div class="rodape__col">
+    <h2>Modelo de Ensino</h2>
+    <ul class="cascata">
+      <li style="--i:0"><a href="locais.html#t-pres">Turma Presencial</a>
+        <ul>
+          <li style="--i:1"><span class="cascata__rotulo">Unidade Taipas</span>
+            <span class="cascata__info">Estrada das Taipas, 3931<br>Jardim Alvina, São Paulo (SP)<br>02991-270</span>
+            <a href="https://wa.me/5511951577456?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Instituto%20Tang%20Lang%20Dao%20e%20quero%20saber%20mais%20sobre%20os%20treinos.">WhatsApp (11) 95157-7456</a></li>
+        </ul>
+      </li>
+      <li style="--i:2"><a href="locais.html#t-on">Turma Online</a></li>
     </ul>
   </div>
-  <nav aria-label="Páginas">
+  <div class="rodape__col">
+    <h2>Redes Sociais</h2>
+    <ul class="cascata">
+      <li style="--i:0"><a href="https://www.instagram.com/tanglangdao/" rel="noopener">Instagram</a></li>
+      <li style="--i:1"><a href="https://www.tiktok.com/@institutotanglang" rel="noopener">TikTok</a></li>
+      <li style="--i:2"><a href="mailto:institutotanglangdao@gmail.com">E-mail</a><span class="cascata__info">institutotanglangdao@gmail.com</span></li>
+    </ul>
+  </div>
+  <nav class="rodape__col" aria-label="Páginas">
     <h2>Páginas</h2>
-    <ul>
-      <li><a href="index.html">Início</a></li>
-      <li><a href="sobre.html">Sobre Nós</a></li>
-      <li><a href="locais.html">Locais de Treino</a></li>
-      <li><a href="modalidades.html">Modalidades</a></li>
-      <li class="rodape__sub"><a href="kung-fu.html">Kung Fu</a></li>
-      <li class="rodape__sub"><a href="tai-chi.html">Tai Chi</a></li>
-      <li class="rodape__sub"><a href="danca-do-leao.html">Dança do Leão</a></li>
-      <li><a href="genealogia.html">Genealogia</a></li>
-      <li><a href="portal.html">Portal do Aluno</a></li>
-      <li><a href="professores.html">Corpo Docente</a></li>
+    <ul class="cascata">
+      <li style="--i:0"><a href="sobre.html">Sobre nós</a></li>
+      <li style="--i:1"><a href="genealogia.html">Genealogia</a></li>
+      <li style="--i:2"><a href="portal.html">Portal do Aluno</a></li>
     </ul>
   </nav>
   <p class="visitas" data-visitas hidden></p>

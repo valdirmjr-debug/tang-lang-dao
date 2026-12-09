@@ -32,14 +32,14 @@
   <button class="nav__menu" type="button" aria-expanded="false">Menu</button>
   <ul class="nav__links">
     <li><a href="index.html">Início</a></li>
-    <li><a href="sobre.html">Sobre Nós</a></li>
+    <li class="nav__grupo"><a href="sobre.html">Sobre Nós</a><button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-sobre"><svg aria-hidden="true"><use href="#i-abre"/></svg><span class="so-leitor">Abrir submenu de Sobre Nós</span></button>
+      <ul class="nav__sub" id="sub-sobre"><li><a href="instituicao.html">Instituição</a></li><li><a href="historia.html">História</a></li><li><a href="professores.html">Corpo Docente</a></li></ul></li>
     <li><a href="locais.html">Locais de Treino</a></li>
     <li class="nav__grupo"><a href="modalidades.html">Modalidades</a><button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-modalidades"><svg aria-hidden="true"><use href="#i-abre"/></svg><span class="so-leitor">Abrir submenu de Modalidades</span></button>
       <ul class="nav__sub" id="sub-modalidades"><li><a href="kung-fu.html">Kung Fu</a></li><li><a href="tai-chi.html">Tai Chi</a></li><li><a href="danca-do-leao.html">Dança do Leão</a></li></ul></li>
     <li><a href="genealogia.html" aria-current="page">Genealogia</a></li>
     <li class="nav__grupo"><a href="portal.html">Portal do Aluno</a><button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-portal"><svg aria-hidden="true"><use href="#i-abre"/></svg><span class="so-leitor">Abrir submenu de Portal do Aluno</span></button>
       <ul class="nav__sub" id="sub-portal"><li><a href="alunos.html">Lista de Alunos</a></li><li><a href="hall-da-fama.html">Hall da Fama</a></li><li><a href="aulas.html">Acesso às Aulas</a></li></ul></li>
-    <li><a href="professores.html">Corpo Docente</a></li>
   </ul>
 </header>
 <main id="conteudo">
@@ -50,7 +50,7 @@
     <button type="button" class="filtro" data-alvo="" aria-pressed="true">Ver tudo</button>
     <button type="button" class="filtro" data-alvo="caio" aria-pressed="false">Linhagem de Caio Petrelis</button>
   </div>
-  <p class="nota">Toque em um nome para ver de quem ele aprendeu e para quem ensinou. Arraste para o lado para percorrer a árvore. Última atualização: 30/11/2026.</p>
+  <p class="nota">Toque em um nome para ver de quem ele aprendeu e para quem ensinou. Arraste para o lado para percorrer a árvore. Última atualização: 05/11/2026, 12:33h.</p>
   <div class="arvore-legenda">
     <h2>Legendas</h2>
     <ul class="linhagens">
@@ -132,7 +132,10 @@
     <li data-i="wh" data-x="1926" data-y="605" data-w="149" data-l="no" data-de="lu:se">黄汉勋 (Huáng hàn xūn) ou/Wong Hon Fan|26/01/1915 - 23/12/1974</li>
     <li data-i="ck" data-x="1926" data-y="691" data-w="149" data-l="no" data-de="wh:no">陳國偉 (Chén guó wěi)/ou Chan Kowk Wai|03/04/1936 - 17/01/2022</li>
     <li data-i="mc" data-x="2245" data-y="605" data-w="134" data-l="se" data-de="lu:se:s:1926,518;1926,547;2245,547;2245,576">馬成鑫 (Mǎ chéng xīn)|???? - ????</li>
-    <li data-i="zm" data-x="2398" data-y="605" data-w="134" data-l="se" data-de="lu:se:s:1926,518;1926,547;2398,547;2398,576">趙志民 (Zhào zhì mín)|1901 - 2002</li>
+    <li data-i="zm" data-x="2398" data-y="605" data-w="134" data-l="se" data-de="lu:se:s:1926,518;1926,547;2398,547;2398,576">趙志民 (Zhào zhì mín) ou/Chiu Chi Man|1901 - 2002</li>
+    <li data-i="lkw" data-x="2398" data-y="692" data-w="134" data-l="se" data-de="zm:se">李錦榮 (Lǐ Jǐn róng) ou/Lee Kam Wing|1947 – 2024</li>
+    <li data-i="dfr" data-x="2398" data-y="779" data-w="134" data-l="se" data-de="lkw:se">Derek Frearson|???? – Atualmente</li>
+    <li data-i="wpi" data-x="2398" data-y="866" data-w="134" data-l="se" data-de="dfr:se">Wayne Pinto|???? - Atualmente</li>
     <li data-i="fy" data-x="2559" data-y="605" data-w="149" data-l="se" data-de="lu:se:s:1926,518;1926,547;2559,547;2559,576">范永振 (Fàn yǒng zhèn)|???? - ????</li>
     <li data-i="yj" data-x="2710" data-y="605" data-w="125" data-l="se" data-de="lu:se:s:1926,518;1926,547;2710,547;2710,576">于樂江 (Yú lè jiāng)|???? - ????</li>
     <li data-i="cz" data-x="2859" data-y="605" data-w="134" data-l="se" data-de="lu:se:s:1926,518;1926,547;2859,547;2859,576">陳震儀 (Chén zhèn yí)|???? - ????</li>
@@ -162,37 +165,38 @@
   </div>
 </section>
 </main>
-<footer class="rodape">
+<footer class="rodape" data-surge>
   <div class="rodape__marca">
     <span class="selo selo--g"><img src="https://static.wixstatic.com/media/5f4d29_951caa1783c043dbb1a697215504dee0~mv2.png/v1/fill/w_280,h_280,al_c,q_90/marca.png" alt="" width="112" height="112" loading="lazy"></span>
-    <p class="rodape__nome">Instituto de Artes Marciais Tang Lang Dao<span class="zh" lang="zh">螳螂道武术协会</span></p>
+    <p class="rodape__nome"><span class="rodape__inst">Instituto de Artes Marciais</span><span class="rodape__tld">Tang Lang Dao</span><span class="zh" lang="zh">螳螂道武术协会</span></p>
   </div>
-  <div>
-    <h2>Unidade Taipas</h2>
-    <p>Estrada das Taipas, 3931<br>Jardim Alvina, São Paulo (SP)<br>02991-270</p>
-    <p><a href="https://wa.me/5511951577456?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Instituto%20Tang%20Lang%20Dao%20e%20quero%20saber%20mais%20sobre%20os%20treinos.">WhatsApp (11) 95157-7456</a></p>
-  </div>
-  <div>
-    <h2>Redes</h2>
-    <ul>
-      <li><a href="https://www.instagram.com/tanglangdao/" rel="noopener">Instagram</a></li>
-      <li><a href="https://www.tiktok.com/@institutotanglang" rel="noopener">TikTok</a></li>
-      <li><a href="mailto:institutotanglangdao@gmail.com">institutotanglangdao@gmail.com</a></li>
+  <div class="rodape__col">
+    <h2>Modelo de Ensino</h2>
+    <ul class="cascata">
+      <li style="--i:0"><a href="locais.html#t-pres">Turma Presencial</a>
+        <ul>
+          <li style="--i:1"><span class="cascata__rotulo">Unidade Taipas</span>
+            <span class="cascata__info">Estrada das Taipas, 3931<br>Jardim Alvina, São Paulo (SP)<br>02991-270</span>
+            <a href="https://wa.me/5511951577456?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Instituto%20Tang%20Lang%20Dao%20e%20quero%20saber%20mais%20sobre%20os%20treinos.">WhatsApp (11) 95157-7456</a></li>
+        </ul>
+      </li>
+      <li style="--i:2"><a href="locais.html#t-on">Turma Online</a></li>
     </ul>
   </div>
-  <nav aria-label="Páginas">
+  <div class="rodape__col">
+    <h2>Redes Sociais</h2>
+    <ul class="cascata">
+      <li style="--i:0"><a href="https://www.instagram.com/tanglangdao/" rel="noopener">Instagram</a></li>
+      <li style="--i:1"><a href="https://www.tiktok.com/@institutotanglang" rel="noopener">TikTok</a></li>
+      <li style="--i:2"><a href="mailto:institutotanglangdao@gmail.com">E-mail</a><span class="cascata__info">institutotanglangdao@gmail.com</span></li>
+    </ul>
+  </div>
+  <nav class="rodape__col" aria-label="Páginas">
     <h2>Páginas</h2>
-    <ul>
-      <li><a href="index.html">Início</a></li>
-      <li><a href="sobre.html">Sobre Nós</a></li>
-      <li><a href="locais.html">Locais de Treino</a></li>
-      <li><a href="modalidades.html">Modalidades</a></li>
-      <li class="rodape__sub"><a href="kung-fu.html">Kung Fu</a></li>
-      <li class="rodape__sub"><a href="tai-chi.html">Tai Chi</a></li>
-      <li class="rodape__sub"><a href="danca-do-leao.html">Dança do Leão</a></li>
-      <li><a href="genealogia.html">Genealogia</a></li>
-      <li><a href="portal.html">Portal do Aluno</a></li>
-      <li><a href="professores.html">Corpo Docente</a></li>
+    <ul class="cascata">
+      <li style="--i:0"><a href="sobre.html">Sobre nós</a></li>
+      <li style="--i:1"><a href="genealogia.html">Genealogia</a></li>
+      <li style="--i:2"><a href="portal.html">Portal do Aluno</a></li>
     </ul>
   </nav>
   <p class="visitas" data-visitas hidden></p>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instituto de Artes Marciais Tang Lang Dao | Kung Fu e Tai Chi em Taipas, São Paulo</title>
-<meta name="description" content="Instituto de Artes Marciais Tang Lang Dao: sua arte marcial começa aqui. Encontre conosco seu Kung Fu e seu Tai Chi, em Taipas (São Paulo) ou em turmas online.">
+<meta name="description" content="Instituto de Artes Marciais Tang Lang Dao: sua arte marcial começa aqui. Encontre seu caminho marcial com a gente: Kung Fu, Tai Chi e Dança do Leão em Taipas (São Paulo) ou em turmas online.">
 <meta name="theme-color" content="#F6EBDB">
 <meta property="og:title" content="Instituto de Artes Marciais Tang Lang Dao | Kung Fu e Tai Chi em Taipas, São Paulo">
-<meta property="og:description" content="Instituto de Artes Marciais Tang Lang Dao: sua arte marcial começa aqui. Encontre conosco seu Kung Fu e seu Tai Chi, em Taipas (São Paulo) ou em turmas online.">
+<meta property="og:description" content="Instituto de Artes Marciais Tang Lang Dao: sua arte marcial começa aqui. Encontre seu caminho marcial com a gente: Kung Fu, Tai Chi e Dança do Leão em Taipas (São Paulo) ou em turmas online.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <link rel="icon" href="https://static.wixstatic.com/media/5f4d29_951caa1783c043dbb1a697215504dee0~mv2.png/v1/fill/w_96,h_96,al_c,q_85/marca.png">
@@ -32,14 +32,14 @@
   <button class="nav__menu" type="button" aria-expanded="false">Menu</button>
   <ul class="nav__links">
     <li><a href="index.html" aria-current="page">Início</a></li>
-    <li><a href="sobre.html">Sobre Nós</a></li>
+    <li class="nav__grupo"><a href="sobre.html">Sobre Nós</a><button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-sobre"><svg aria-hidden="true"><use href="#i-abre"/></svg><span class="so-leitor">Abrir submenu de Sobre Nós</span></button>
+      <ul class="nav__sub" id="sub-sobre"><li><a href="instituicao.html">Instituição</a></li><li><a href="historia.html">História</a></li><li><a href="professores.html">Corpo Docente</a></li></ul></li>
     <li><a href="locais.html">Locais de Treino</a></li>
     <li class="nav__grupo"><a href="modalidades.html">Modalidades</a><button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-modalidades"><svg aria-hidden="true"><use href="#i-abre"/></svg><span class="so-leitor">Abrir submenu de Modalidades</span></button>
       <ul class="nav__sub" id="sub-modalidades"><li><a href="kung-fu.html">Kung Fu</a></li><li><a href="tai-chi.html">Tai Chi</a></li><li><a href="danca-do-leao.html">Dança do Leão</a></li></ul></li>
     <li><a href="genealogia.html">Genealogia</a></li>
     <li class="nav__grupo"><a href="portal.html">Portal do Aluno</a><button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-portal"><svg aria-hidden="true"><use href="#i-abre"/></svg><span class="so-leitor">Abrir submenu de Portal do Aluno</span></button>
       <ul class="nav__sub" id="sub-portal"><li><a href="alunos.html">Lista de Alunos</a></li><li><a href="hall-da-fama.html">Hall da Fama</a></li><li><a href="aulas.html">Acesso às Aulas</a></li></ul></li>
-    <li><a href="professores.html">Corpo Docente</a></li>
   </ul>
 </header>
 <main id="conteudo">
@@ -48,11 +48,9 @@
   <canvas class="heroi__tela" id="tela-heroi" aria-hidden="true"></canvas>
   <h1 class="heroi__titulo" id="titulo"><span class="heroi__inst">Instituto de Artes Marciais</span> <span>Tang</span> <span>Lang</span> <span>Dao</span><span class="so-leitor"> - </span><span class="heroi__slogan">Sua arte marcial começa aqui</span></h1>
   <div class="heroi__base">
-    <p class="heroi__lide">Encontre conosco seu Kung Fu e seu Tai Chi</p>
+    <p class="heroi__lide">Encontre seu caminho marcial com a gente</p>
     <div class="heroi__acao">
-      <a class="btn btn--tinta" href="https://wa.me/5511951577456?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Instituto%20Tang%20Lang%20Dao%20e%20quero%20saber%20mais%20sobre%20os%20treinos."><svg aria-hidden="true"><use href="#i-wa"/></svg>Fale conosco</a>
       <p class="status" data-status>Estrada das Taipas, 3931</p>
-      <p class="heroi__dica" aria-hidden="true">Toque na tela. Ele dá o bote.</p>
     </div>
   </div>
 </section>
@@ -79,7 +77,7 @@
       <div class="caminhos" role="group" aria-labelledby="p-cam">
         <button type="button" class="caminho" aria-pressed="true" data-foco="luta e combate">Luta e combate<small class="caminho__sub">Uso prático da arte-marcial em defesa pessoal</small></button>
         <button type="button" class="caminho" aria-pressed="false" data-foco="filosofia e cultura chinesa">Filosofia e cultura<small class="caminho__sub">Aprender mais sobre as práticas confucionistas e a língua do mandarim</small></button>
-        <button type="button" class="caminho" aria-pressed="false" data-foco="saúde e qualidade de vida">Saúde e qualidade de vida<small class="caminho__sub">Ter mais longevidade em minha vida</small></button>
+        <button type="button" class="caminho" aria-pressed="false" data-foco="saúde e qualidade de vida">Saúde e qualidade de vida<small class="caminho__sub">Busco mais longevidade</small></button>
       </div>
       <div class="btns">
         <a class="btn btn--tinta cta-caminho" href="https://wa.me/5511951577456?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Instituto%20Tang%20Lang%20Dao%20e%20tenho%20interesse%20em%20treinar%20Kung%20Fu%20com%20foco%20em%20luta%20e%20combate."><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Conversar sobre luta e combate</span></a>
@@ -93,7 +91,7 @@
 <section class="secao principios" id="doze-principios" aria-labelledby="t-prin">
   <div class="principios__topo">
     <h2 id="t-prin">Os 12 Princípios</h2>
-    <p>Fundamento técnico do principal estilo de Kung Fu praticado em nossa escola (Louva-Deus). Escolha um e veja o gesto.</p>
+    <p>Técnicas relacionadas ao principal estilo de Kung Fu praticado em nossa escola (Louva-Deus). Escolha um e veja o gesto.</p>
   </div>
   <div class="principios__palco">
     <div class="principios__tela"><canvas id="tela-golpes" aria-hidden="true"></canvas></div>
@@ -134,7 +132,7 @@
       <div class="caminhos" role="group" aria-labelledby="p-cam-tc">
         <button type="button" class="caminho" aria-pressed="true" data-foco="luta e combate">Luta e combate<small class="caminho__sub">Uso prático da arte-marcial em defesa pessoal</small></button>
         <button type="button" class="caminho" aria-pressed="false" data-foco="filosofia e cultura chinesa">Filosofia e cultura<small class="caminho__sub">Aprender mais sobre as práticas confucionistas e a língua do mandarim</small></button>
-        <button type="button" class="caminho" aria-pressed="false" data-foco="saúde e qualidade de vida">Saúde e qualidade de vida<small class="caminho__sub">Ter mais longevidade em minha vida</small></button>
+        <button type="button" class="caminho" aria-pressed="false" data-foco="saúde e qualidade de vida">Saúde e qualidade de vida<small class="caminho__sub">Busco mais longevidade</small></button>
       </div>
       <div class="btns">
         <a class="btn btn--tinta cta-caminho" href="https://wa.me/5511951577456?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Instituto%20Tang%20Lang%20Dao%20e%20tenho%20interesse%20em%20treinar%20Tai%20Chi%20com%20foco%20em%20luta%20e%20combate."><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Conversar sobre luta e combate</span></a>
@@ -145,7 +143,7 @@
   <div class="fundamentos">
     <div class="fundamentos__texto">
       <h3 id="t-fund">Fundamentos</h3>
-      <p class="grande">Na prática do Tai Chi, existem diversos fundamentos que são praticados para consolidar a aplicação marcial dessa modalidade.</p>
+      <p class="grande">No Tai Chi, existem diversos fundamentos que são praticados para consolidar a aplicação marcial, sendo alguns deles:</p>
       <div class="movs" role="group" aria-labelledby="t-fund">
         <button type="button" class="mov" data-m="0" aria-pressed="true"><span class="zh" lang="zh">起势</span><small>Qǐ shì</small><b>Início</b></button>
         <button type="button" class="mov" data-m="1" aria-pressed="false"><span class="zh" lang="zh">站桩</span><small>Zhàn zhuāng</small><b>Postura universal</b></button>
@@ -154,7 +152,7 @@
         <button type="button" class="mov" data-m="4" aria-pressed="false"><span class="zh" lang="zh">单鞭</span><small>Dān biān</small><b>Chicote simples</b></button>
         <button type="button" class="mov" data-m="5" aria-pressed="false"><span class="zh" lang="zh">收势</span><small>Shōu shì</small><b>Fechamento</b></button>
       </div>
-      <p class="nota">Escolha um movimento ou deixe a sequência seguir sozinha.</p>
+      <p class="nota">O gesto apresentado é meramente ilustrativo.</p>
     </div>
     <div class="taichi__palco taichi__palco--inicio">
       <div class="taichi__tela"><canvas id="tela-taichi" role="img" aria-label="Animação de uma pessoa praticando Tai Chi em movimentos lentos: abertura, postura universal, pegar o pardal pela cauda, mãos de nuvem, chicote simples e fechamento."></canvas></div>
@@ -166,11 +164,10 @@
   <h2 id="t-leao">Dança do Leão</h2>
   <div class="trajetoria__corpo">
     <div>
-      <p class="grande">A Dança do Leão Chinês, conhecida como <span class="zh" lang="zh">舞狮</span> (Wǔ shī), é uma das manifestações culturais mais tradicionais da China. Sua prática representa uma importante expressão da cultura chinesa, transmitida ao longo de gerações por meio de escolas tradicionais de Kung Fu, associações culturais e comunidades familiares, sendo usadas em festividades, celebrações religiosas, inaugurações e eventos comunitários.</p>
+      <p class="grande">A Dança do Leão Chinês (<span class="zh" lang="zh">舞狮</span> - Wǔ shī) é uma das manifestações culturais mais tradicionais da China. Sua prática representa uma importante expressão da cultura chinesa, transmitida ao longo de gerações.</p>
       <a class="seta trajetoria__mais" href="danca-do-leao.html">Saiba mais sobre a dança do leão<svg aria-hidden="true"><use href="#i-seta"/></svg></a>
       <div class="btns">
         <a class="btn btn--tinta" href="https://wa.me/5511951577456?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Instituto%20Tang%20Lang%20Dao%20e%20quero%20aprender%20a%20Dan%C3%A7a%20do%20Le%C3%A3o."><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero aprender a dança do leão</a>
-        <a class="btn btn--linha" href="https://ig.me/m/tanglangdao" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Conversar no Instagram</a>
       </div>
     </div>
     <div class="leao__palco"><canvas class="tela-leao" role="img" aria-label="Animação de um leão chinês do sul dançando ao lado de uma pessoa tocando o tambor chinês."></canvas></div>
@@ -195,8 +192,8 @@
 
 <section class="secao online" aria-labelledby="t-on">
   <div>
-    <h2 id="t-on">Aulas Online</h2>
-    <p class="grande">Turmas focadas em aprendizado contínuo</p>
+    <h2 id="t-on">Turmas Online</h2>
+    <p class="grande">Ensino a distância com turmas fechadas.</p>
   </div>
   <div class="btns">
     <a class="btn btn--tinta" href="https://wa.me/5511951577456?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Instituto%20Tang%20Lang%20Dao%20e%20tenho%20interesse%20nas%20turmas%20online."><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero fazer parte</a>
@@ -214,7 +211,7 @@
         <tr><th scope="row">08h</th><td><span class="so-leitor">Sem aula</span></td><td class="tc">Tai Chi</td><td class="tc">Tai Chi</td><td class="tc">Tai Chi</td><td class="on">Online</td><td class="tc">Tai Chi</td></tr>
         <tr><th scope="row">09h</th><td><span class="so-leitor">Sem aula</span></td><td class="kids">Kids</td><td class="tc">Tai Chi</td><td class="kids">Kids</td><td class="on">Online</td><td class="kf">Kung Fu</td></tr>
         <tr><th scope="row">10h</th><td><span class="so-leitor">Sem aula</span></td><td class="kf">Kung Fu</td><td class="kf">Kung Fu</td><td class="kf">Kung Fu</td><td class="on">Online</td><td class="kf">Kung Fu</td></tr>
-        <tr><th scope="row">11h</th><td><span class="so-leitor">Sem aula</span></td><td class="leao">Dança do Leão</td><td class="leao">Dança do Leão</td><td class="leao">Dança do Leão</td><td><span class="so-leitor">Sem aula</span></td><td class="leao">Dança do Leão</td></tr>
+        <tr><th scope="row">11h</th><td><span class="so-leitor">Sem aula</span></td><td class="leao">Dança do Leão</td><td class="leao">Dança do Leão</td><td class="leao">Dança do Leão</td><td class="on">Online</td><td class="leao">Dança do Leão</td></tr>
         <tr class="tarde"><th scope="row">16h</th><td class="on">Online</td><td class="on">Online</td><td class="on">Online</td><td class="on">Online</td><td class="on">Online</td><td><span class="so-leitor">Sem aula</span></td></tr>
         <tr><th scope="row">17h</th><td class="kids">Kids</td><td class="kf">Kung Fu</td><td class="kids">Kids</td><td class="kf">Kung Fu</td><td class="kf">Kung Fu</td><td><span class="so-leitor">Sem aula</span></td></tr>
         <tr><th scope="row">18h</th><td class="kf">Kung Fu</td><td class="kf">Kung Fu</td><td class="kf">Kung Fu</td><td class="kf">Kung Fu</td><td class="kf">Kung Fu</td><td><span class="so-leitor">Sem aula</span></td></tr>
@@ -227,42 +224,43 @@
     <li class="kf"><b>Kung Fu</b> Disciplina, força e superação</li>
     <li class="tc"><b>Tai Chi</b> Equilíbrio, harmonia e bem-estar</li>
     <li class="kids"><b>Kids</b> Diversão, respeito e aprendizado. A partir dos 8 anos</li>
-    <li class="on"><b>Online</b> Turmas focadas em aprendizado contínuo</li>
+    <li class="on"><b>Online</b> Ensino a distância com turmas fechadas.</li>
     <li class="leao"><b>Dança do Leão</b> Prática da dança do leão do sul tradicional</li>
   </ul>
 </section>
 </main>
-<footer class="rodape">
+<footer class="rodape" data-surge>
   <div class="rodape__marca">
     <span class="selo selo--g"><img src="https://static.wixstatic.com/media/5f4d29_951caa1783c043dbb1a697215504dee0~mv2.png/v1/fill/w_280,h_280,al_c,q_90/marca.png" alt="" width="112" height="112" loading="lazy"></span>
-    <p class="rodape__nome">Instituto de Artes Marciais Tang Lang Dao<span class="zh" lang="zh">螳螂道武术协会</span></p>
+    <p class="rodape__nome"><span class="rodape__inst">Instituto de Artes Marciais</span><span class="rodape__tld">Tang Lang Dao</span><span class="zh" lang="zh">螳螂道武术协会</span></p>
   </div>
-  <div>
-    <h2>Unidade Taipas</h2>
-    <p>Estrada das Taipas, 3931<br>Jardim Alvina, São Paulo (SP)<br>02991-270</p>
-    <p><a href="https://wa.me/5511951577456?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Instituto%20Tang%20Lang%20Dao%20e%20quero%20saber%20mais%20sobre%20os%20treinos.">WhatsApp (11) 95157-7456</a></p>
-  </div>
-  <div>
-    <h2>Redes</h2>
-    <ul>
-      <li><a href="https://www.instagram.com/tanglangdao/" rel="noopener">Instagram</a></li>
-      <li><a href="https://www.tiktok.com/@institutotanglang" rel="noopener">TikTok</a></li>
-      <li><a href="mailto:institutotanglangdao@gmail.com">institutotanglangdao@gmail.com</a></li>
+  <div class="rodape__col">
+    <h2>Modelo de Ensino</h2>
+    <ul class="cascata">
+      <li style="--i:0"><a href="locais.html#t-pres">Turma Presencial</a>
+        <ul>
+          <li style="--i:1"><span class="cascata__rotulo">Unidade Taipas</span>
+            <span class="cascata__info">Estrada das Taipas, 3931<br>Jardim Alvina, São Paulo (SP)<br>02991-270</span>
+            <a href="https://wa.me/5511951577456?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Instituto%20Tang%20Lang%20Dao%20e%20quero%20saber%20mais%20sobre%20os%20treinos.">WhatsApp (11) 95157-7456</a></li>
+        </ul>
+      </li>
+      <li style="--i:2"><a href="locais.html#t-on">Turma Online</a></li>
     </ul>
   </div>
-  <nav aria-label="Páginas">
+  <div class="rodape__col">
+    <h2>Redes Sociais</h2>
+    <ul class="cascata">
+      <li style="--i:0"><a href="https://www.instagram.com/tanglangdao/" rel="noopener">Instagram</a></li>
+      <li style="--i:1"><a href="https://www.tiktok.com/@institutotanglang" rel="noopener">TikTok</a></li>
+      <li style="--i:2"><a href="mailto:institutotanglangdao@gmail.com">E-mail</a><span class="cascata__info">institutotanglangdao@gmail.com</span></li>
+    </ul>
+  </div>
+  <nav class="rodape__col" aria-label="Páginas">
     <h2>Páginas</h2>
-    <ul>
-      <li><a href="index.html">Início</a></li>
-      <li><a href="sobre.html">Sobre Nós</a></li>
-      <li><a href="locais.html">Locais de Treino</a></li>
-      <li><a href="modalidades.html">Modalidades</a></li>
-      <li class="rodape__sub"><a href="kung-fu.html">Kung Fu</a></li>
-      <li class="rodape__sub"><a href="tai-chi.html">Tai Chi</a></li>
-      <li class="rodape__sub"><a href="danca-do-leao.html">Dança do Leão</a></li>
-      <li><a href="genealogia.html">Genealogia</a></li>
-      <li><a href="portal.html">Portal do Aluno</a></li>
-      <li><a href="professores.html">Corpo Docente</a></li>
+    <ul class="cascata">
+      <li style="--i:0"><a href="sobre.html">Sobre nós</a></li>
+      <li style="--i:1"><a href="genealogia.html">Genealogia</a></li>
+      <li style="--i:2"><a href="portal.html">Portal do Aluno</a></li>
     </ul>
   </nav>
   <p class="visitas" data-visitas hidden></p>
