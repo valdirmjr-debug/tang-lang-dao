@@ -651,80 +651,151 @@
 
   /* ---------- Dança do Leão: um leão do sul dança ao som do tambor ---------- */
   function LeaoDanca(cv) {
-    var c = cv.getContext("2d"), W = 0, H = 0, D = 1, atual = calmo ? 5.6 : 0;
+    var c = cv.getContext("2d"), W = 0, H = 0, D = 1, atual = calmo ? 2 : 0;
     var TINTA = "#2A332E", OURO = "#EDB22F", OURO_E = "#C98418", VERM = "#C8322B", VERM_E = "#8E2536", PELO = "#FBF3E4", PELE = "#E9C7A4", MADEIRA = "#7A4A26", ROUPA = "#33403A";
     var BAT = .5, DX = -292;
     function sv(u) { u = trava(u, 0, 1); return u * u * (3 - 2 * u); }
     function janela(t, a, b, f) { return sv((t - a) / f) * (1 - sv((t - b + f) / f)); }
     function el(x, y, rx, ry, cor, borda, lw) { c.beginPath(); c.ellipse(x, y, Math.abs(rx) + .01, Math.abs(ry) + .01, 0, 0, 7); if (cor) { c.fillStyle = cor; c.fill(); } if (borda) { c.strokeStyle = borda; c.lineWidth = lw || 2; c.stroke(); } }
     function seg(a, b, w, cor) { c.strokeStyle = cor; c.lineWidth = w; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); }
-    var LN = "#231F20", RL = "#EF5A4E", RD = "#C8323C", AM = "#F7B84B", AC = "#FCD98A", CR = "#FFF6E8", BC = "#4B4A50", CALCA = "#F4EFE7";
-    function perna(q, pe, lado) {
-      var u = ik(q, 62, 60, pe, 1), v = ik(q, 62, 60, pe, -1), k = (u.j.x - v.j.x) * lado > 0 ? u : v;
-      seg(q, k.j, 28, LN); seg(k.j, k.p, 25, LN); seg(q, k.j, 22, CALCA); seg(k.j, k.p, 19, CALCA);
-      /* listras da calça */
-      c.strokeStyle = LN; c.lineWidth = 3;
-      [.35, .7].forEach(function (f) { var mx = mix(k.j.x, k.p.x, f), my = mix(k.j.y, k.p.y, f), ang = Math.atan2(k.p.y - k.j.y, k.p.x - k.j.x) + Math.PI / 2; c.beginPath(); c.moveTo(mx - Math.cos(ang) * 9, my - Math.sin(ang) * 9); c.lineTo(mx + Math.cos(ang) * 9, my + Math.sin(ang) * 9); c.stroke(); });
-      el(pe.x + lado * 6, pe.y - 7, 20, 10, LN);
+    /* ---- o leão: desenhado nas medidas da figura de referência (chão em y = 819) e reduzido pela ESCALA ---- */
+    var ESCALA = .4, LX = 95;
+    var LV = "#FF402D", LE = "#BC1D15", LS = "#9C1D17", LC = "#D2392A", LM = "#DE1D14", LB = "#A81613", LAM = "#FEDB00", LAE = "#BF9A00", LP = "#1C1C1C", DENTE = "#D4D2CF";
+    function curva(p, v, ini) {
+      if (ini) p.moveTo(v[0][0], v[0][1]); else p.lineTo(v[0][0], v[0][1]);
+      for (var i = 0; i < v.length - 1; i++) { var a = v[i - 1] || v[i], b = v[i], d = v[i + 1], e = v[i + 2] || d; p.bezierCurveTo(b[0] + (d[0] - a[0]) / 6, b[1] + (d[1] - a[1]) / 6, d[0] - (e[0] - b[0]) / 6, d[1] - (e[1] - b[1]) / 6, d[0], d[1]); }
     }
+    function barra(v, t, amp) { return v.map(function (q, i) { return [q[0], q[1] + (i && i < v.length - 1 ? Math.sin(t * 4.2 - q[0] / 55) * amp : 0)]; }); }
+    function desce(v, d) { return v.map(function (q) { return [q[0], q[1] + d]; }); }
+    function volta(v) { return v.slice().reverse(); }
+    function pinta(p, cor) { c.fillStyle = cor; c.fill(p); }
+    var BARRA1 = [[437, 541], [453, 531], [475, 544], [503, 552], [527, 545], [547, 526], [570, 520], [600, 526], [630, 546], [660, 552], [690, 544], [715, 525], [742, 520], [770, 526], [800, 542], [836, 552]];
+    var BARRA2 = [[400, 682], [440, 678], [470, 677], [520, 662], [565, 656], [612, 661], [660, 676], [740, 688], [800, 682], [862, 659]];
+    var GOLA = [
+      [[125, 536], [138, 549], [160, 555], [182, 552], [215, 538], [250, 545], [285, 556], [306, 549], [330, 538], [362, 544], [395, 550], [420, 548], [437, 542]],
+      [[125, 595], [138, 607], [155, 611], [180, 607], [216, 596], [248, 602], [280, 610], [303, 605], [326, 596], [360, 602], [395, 608], [433, 600]],
+      [[127, 667], [140, 680], [160, 686], [184, 682], [215, 669], [250, 677], [283, 684], [306, 679], [329, 669], [362, 677], [395, 682], [430, 676], [459, 660]]
+    ];
+    var PINTAS = [[508, 497, .1], [587, 484, -.5], [660, 507, 2.5], [718, 481, .1], [788, 498, -.45], [487, 634, .1], [563, 619, -.5], [640, 634, .1], [722, 650, 2.5], [792, 645, 0]];
+    var PATAS = [
+      { xl: 537, xr: 632, yt: 620, tn: 610, dedo: 580, cal: 687, cy: 783, cor: LE, somb: LS, ys: 712, garras: [606], cg: "#771515", fase: 1 },
+      { xl: 198, xr: 292, yt: 620, tn: 236, dedo: 196, cal: 313, cy: 772, cor: LE, somb: LS, ys: 704, garras: [223], cg: "#771515", fase: 0, frente: true },
+      { xl: 660, xr: 757, yt: 640, tn: 721, dedo: 670, cal: 791, cy: 798, cor: LV, somb: LC, ys: 725, garras: [696, 730], cg: LB, fase: 0 },
+      { xl: 351, xr: 451, yt: 620, tn: 330, dedo: 276, cal: 395, cy: 785, cor: LV, somb: LC, ys: 706, garras: [300, 334], cg: LB, fase: 1, frente: true }
+    ];
+    function pata(q, T, fx, fy) {
+      var a = T(q.xl, q.yt), b = T(q.xr, q.yt), p = new Path2D();
+      p.moveTo(a[0], a[1]); p.lineTo(q.tn + fx, 766 + fy);
+      p.bezierCurveTo(q.tn - 22 + fx, 767 + fy, q.dedo + 2 + fx, 786 + fy, q.dedo + fx, 819 + fy);
+      p.lineTo(q.cal - 14 + fx, 819 + fy); p.quadraticCurveTo(q.cal + fx, 819 + fy, q.cal + fx, 804 + fy); p.lineTo(q.cal + fx, q.cy + fy); p.lineTo(b[0], b[1]); p.closePath();
+      pinta(p, q.cor);
+      c.save(); c.clip(p);
+      var s1 = T(q.xl - 60, q.ys), s2 = T(q.xr + 60, q.ys), s3 = T(q.xr + 60, q.yt - 40), s4 = T(q.xl - 60, q.yt - 40);
+      c.fillStyle = q.somb; c.beginPath(); c.moveTo(s1[0], s1[1]); c.lineTo(s2[0], s2[1]); c.lineTo(s3[0], s3[1]); c.lineTo(s4[0], s4[1]); c.fill();
+      c.strokeStyle = q.cg; c.lineWidth = 17; c.lineCap = "round";
+      q.garras.forEach(function (g) { c.beginPath(); c.moveTo(g - 1 + fx, 830 + fy); c.quadraticCurveTo(g + 2 + fx, 806 + fy, g + 11 + fx, 798 + fy); c.stroke(); });
+      c.restore();
+    }
+    function bocaPath(p, x, y, fundo) { p.moveTo(x, y); p.bezierCurveTo(x + (293 - x) * .25, y + (fundo - y) * .72, x + (293 - x) * .6, fundo, 293, fundo); p.bezierCurveTo(293 + (293 - x) * .4, fundo, 586 - x - (293 - x) * .25, y + (fundo - y) * .72, 586 - x, y); p.closePath(); }
     function cabeca(boca, pisca, orelha, olhoX) {
-      c.strokeStyle = LN; c.lineWidth = 3.5;
-      function contorno(cor) { c.fillStyle = cor; c.fill(); c.stroke(); }
-      /* franjas amarelas nas laterais de baixo */
-      [-1, 1].forEach(function (l) {
-        c.save(); c.translate(l * 70, 34); c.rotate(l * (.12 + orelha * .4)); c.scale(l, 1);
-        c.beginPath(); c.moveTo(-2, -34); c.lineTo(26, -30); c.lineTo(14, -16); c.lineTo(34, -6); c.lineTo(16, 4); c.lineTo(30, 20); c.lineTo(8, 18); c.lineTo(12, 34); c.lineTo(-8, 22); c.closePath(); contorno(AC);
-        c.restore();
+      var sy = .94 + boca * .34, solta = 87 * (sy - 1), p;
+      function espelha(fn) { [-1, 1].forEach(function (l) { c.save(); if (l > 0) { c.translate(586, 0); c.scale(-1, 1); } fn(l); c.restore(); }); }
+      /* barbicha */
+      c.save(); c.translate(0, solta); c.translate(293, 470); c.rotate(olhoX * .012); c.translate(-293, -470);
+      p = new Path2D(); p.moveTo(252, 466); p.bezierCurveTo(240, 482, 238, 500, 245, 517); p.quadraticCurveTo(252, 513, 256, 506); p.bezierCurveTo(254, 536, 272, 566, 313, 565); p.bezierCurveTo(303, 550, 304, 524, 313, 511); p.quadraticCurveTo(317, 522, 326, 527); p.bezierCurveTo(339, 510, 341, 488, 330, 466); p.closePath();
+      c.save(); c.translate(15, 13); pinta(p, "rgba(120,20,15,.3)"); c.restore(); pinta(p, "#FFFFFF"); c.restore();
+      /* maxilar, dentes e céu da boca */
+      c.save(); c.translate(0, 392); c.scale(1, sy); c.translate(0, -392);
+      p = new Path2D(); bocaPath(p, 152, 388, 479); pinta(p, LM);
+      c.save(); c.clip(p); c.fillStyle = "#B81D16"; c.beginPath(); c.moveTo(140, 380); c.lineTo(446, 380); c.lineTo(446, 416); c.lineTo(390, 411); c.lineTo(196, 411); c.lineTo(140, 424); c.fill(); c.restore();
+      p = new Path2D(); bocaPath(p, 184, 384, 452); pinta(p, "#FFFFFF");
+      c.save(); c.clip(p); c.strokeStyle = DENTE; c.lineWidth = 14; c.lineCap = "butt";
+      [[293, 410, 293, 460], [263, 412, 248, 455], [236, 402, 212, 434], [215, 396, 186, 408], [323, 412, 338, 455], [350, 402, 374, 434], [371, 396, 400, 408]].forEach(function (d) { c.beginPath(); c.moveTo(d[0], d[1]); c.lineTo(d[2], d[3]); c.stroke(); });
+      c.restore();
+      p = new Path2D(); bocaPath(p, 210, 378, 425); pinta(p, LB);
+      c.save(); c.clip(p); c.fillStyle = "#8C1815"; c.beginPath(); c.moveTo(190, 340); c.lineTo(396, 340); c.lineTo(380, 410); c.bezierCurveTo(340, 386, 310, 387, 293, 387); c.bezierCurveTo(276, 387, 246, 386, 206, 410); c.fill(); c.restore();
+      c.restore();
+      /* cílios e orelhas */
+      espelha(function (l) {
+        c.strokeStyle = LE; c.lineWidth = 12.6; c.lineCap = "round";
+        [[85, 178, 112, 190], [73, 209, 108, 216], [68, 239, 108, 239], [77, 269, 112, 261], [90, 299, 122, 284]].forEach(function (d) { c.beginPath(); c.moveTo(d[0], d[1]); c.lineTo(d[2], d[3]); c.stroke(); });
+        c.save(); c.translate(150, 165); c.rotate(orelha); c.translate(-150, -165);
+        p = new Path2D(); p.moveTo(206, 160); p.lineTo(194, 148); p.bezierCurveTo(172, 138, 158, 122, 150, 105); p.bezierCurveTo(145, 94, 136, 92, 128, 95); p.bezierCurveTo(106, 102, 96, 118, 97, 137); p.bezierCurveTo(98, 150, 104, 158, 111, 164); p.lineTo(124, 196); p.closePath(); pinta(p, LV); c.restore();
       });
-      /* chifres vermelhos curvos no alto */
-      [-1, 1].forEach(function (l) {
-        c.save(); c.translate(l * 58, -60); c.rotate(l * (.25 + orelha)); c.scale(l, 1);
-        c.beginPath(); c.moveTo(-8, 16); c.bezierCurveTo(2, -16, 26, -34, 46, -20); c.bezierCurveTo(56, -10, 48, 8, 34, 4); c.bezierCurveTo(28, -6, 16, -2, 12, 20); c.closePath(); contorno(RL);
-        c.fillStyle = CR; c.beginPath(); c.moveTo(4, 8); c.bezierCurveTo(12, -8, 26, -18, 38, -13); c.bezierCurveTo(28, -8, 20, 0, 15, 12); c.closePath(); c.fill();
-        c.restore();
+      /* casco da cabeça */
+      p = new Path2D(); p.moveTo(194, 148); p.bezierCurveTo(230, 125, 356, 125, 392, 148); p.lineTo(475, 164); p.bezierCurveTo(502, 200, 506, 246, 479, 282); p.lineTo(465, 300); p.lineTo(470, 350); p.lineTo(293, 372); p.lineTo(116, 350); p.lineTo(121, 300); p.lineTo(107, 282); p.bezierCurveTo(80, 246, 84, 200, 111, 164); p.closePath(); pinta(p, LV);
+      /* lábio de cima */
+      espelha(function () {
+        p = new Path2D(); p.moveTo(121, 300); p.bezierCurveTo(100, 324, 91, 344, 91, 362); p.bezierCurveTo(92, 388, 112, 400, 140, 400); p.bezierCurveTo(168, 401, 222, 388, 246, 379); p.bezierCurveTo(264, 372, 276, 364, 294, 364); p.lineTo(294, 306); p.bezierCurveTo(280, 306, 268, 317, 258, 327); p.bezierCurveTo(238, 350, 214, 368, 182, 368); p.bezierCurveTo(140, 366, 117, 342, 119, 310); p.closePath(); pinta(p, LE);
       });
-      var ab = boca * 30;
-      /* maxilar e boca */
-      c.beginPath(); c.moveTo(-56, 34 + ab * .35); c.bezierCurveTo(-54, 84 + ab, 54, 84 + ab, 56, 34 + ab * .35); c.closePath(); contorno(RD);
-      c.strokeStyle = "rgba(255,255,255,.28)"; c.lineWidth = 4; c.beginPath(); c.arc(0, 40 + ab * .5, 40, Math.PI * .3, Math.PI * .7); c.stroke(); c.strokeStyle = LN; c.lineWidth = 3.5;
-      el(0, 40 + ab * .55, 44, 9 + ab * .6, BC, LN, 3);
-      /* casco */
-      c.beginPath(); c.moveTo(-78, 34); c.bezierCurveTo(-98, -30, -62, -98, 0, -100); c.bezierCurveTo(62, -98, 98, -30, 78, 34); c.quadraticCurveTo(0, 46, -78, 34); c.closePath(); contorno(RL);
-      c.beginPath(); c.moveTo(-12, -96); c.quadraticCurveTo(0, -122, 12, -96); contorno(RL);
-      el(0, -72, 12, 12, AM, LN, 3); el(0, -72, 5, 5, RD);
-      c.beginPath(); c.moveTo(0, -58); c.lineTo(0, -42); c.stroke();
-      /* rosto amarelo */
-      c.beginPath(); c.moveTo(-66, 6); c.bezierCurveTo(-62, -26, -30, -30, 0, -20); c.bezierCurveTo(30, -30, 62, -26, 66, 6); c.bezierCurveTo(62, 32, -62, 32, -66, 6); c.closePath(); contorno(AM);
-      /* lábio de cima, ondulado */
-      c.beginPath(); c.moveTo(-72, 34); c.bezierCurveTo(-62, 10, -30, 6, -14, 22); c.quadraticCurveTo(0, 30, 14, 22); c.bezierCurveTo(30, 6, 62, 10, 72, 34); c.bezierCurveTo(48, 50, 20, 42, 0, 50); c.bezierCurveTo(-20, 42, -48, 50, -72, 34); c.closePath(); contorno(RL);
-      /* narinas */
-      el(-13, 10, 7, 7, RL, LN, 3); el(13, 10, 7, 7, RL, LN, 3);
-      /* olhos que piscam */
-      [-1, 1].forEach(function (l) {
-        var ox = l * 31, oy = -14;
-        el(ox, oy, 18, 18, "#D7DADF", LN, 3); el(ox + olhoX * .5, oy + 1, 12, 12, "#FFFFFF"); el(ox + olhoX, oy + 2, 8, 8, LN); el(ox + olhoX - 3, oy - 1, 2.6, 2.6, "#FFFFFF");
-        c.save(); c.beginPath(); c.arc(ox, oy, 18, 0, 7); c.clip(); c.fillStyle = RL; c.fillRect(ox - 20, oy - 20, 40, 2 + 36 * pisca); c.restore();
+      /* olhos */
+      espelha(function (l) {
+        p = new Path2D(); p.moveTo(127, 178); p.bezierCurveTo(105, 198, 104, 232, 128, 254); p.bezierCurveTo(116, 262, 110, 271, 107, 282); p.lineTo(122, 300); p.lineTo(160, 256); p.closePath(); pinta(p, LM);
+        p = new Path2D(); p.moveTo(148, 252); p.bezierCurveTo(122, 226, 110, 202, 128, 175); p.bezierCurveTo(142, 157, 172, 157, 198, 166); p.bezierCurveTo(230, 180, 254, 206, 258, 234); p.lineTo(204, 257); p.closePath(); pinta(p, "#FFFFFF");
+        p = new Path2D(); p.moveTo(148, 258); p.bezierCurveTo(122, 266, 114, 304, 132, 321); p.bezierCurveTo(158, 342, 206, 342, 236, 321); p.bezierCurveTo(246, 313, 253, 304, 256, 292); p.lineTo(204, 257); p.closePath(); pinta(p, "#FFFFFF");
+        el(204.5, 257, 58.2, 58.2, LE); el(204, 257, 46, 46, "#FFFFFF"); el(216.5, 256.5, 43.5, 43.5, LE); el(216.5, 256.5, 31.3, 31.3, "#FFFFFF");
+        el(226 - l * olhoX, 256, 23.2, 23.2, LP);
+        if (pisca > .01) { c.save(); c.beginPath(); c.arc(204.5, 257, 58.4, 0, 7); c.clip(); c.fillStyle = LE; c.fillRect(140, 196, 130, 122 * pisca); c.restore(); }
       });
-      /* sobrancelhas brancas, grandes e bravas */
-      [-1, 1].forEach(function (l) {
-        c.save(); c.translate(l * 33, -34); c.scale(l, 1);
-        c.beginPath(); c.moveTo(-28, 10); c.bezierCurveTo(-32, -8, -14, -20, 0, -14); c.bezierCurveTo(6, -30, 32, -30, 36, -12); c.bezierCurveTo(40, -2, 32, 6, 22, 3); c.bezierCurveTo(10, -6, -6, -2, -28, 10); c.closePath(); contorno("#FFFFFF");
-        c.restore();
+      /* chifre, espelho da testa e focinho */
+      c.save(); p = new Path2D(); p.moveTo(282, 42); p.bezierCurveTo(285, 33, 298, 33, 301, 42); p.lineTo(332, 148); p.bezierCurveTo(312, 160, 272, 160, 251, 148); p.closePath(); pinta(p, LAM); c.clip(p);
+      c.strokeStyle = LAE; c.lineWidth = 12; [[84, 5], [117, 6]].forEach(function (f) { c.beginPath(); c.moveTo(240, f[0]); c.quadraticCurveTo(291, f[0] + f[1] * 2, 342, f[0]); c.stroke(); }); c.restore();
+      el(293, 185, 33.5, 33.5, "#FFFFFF"); el(293, 185, 24, 24, LV); el(293, 185, 10, 10, "#FFFFFF");
+      c.fillStyle = LAM; c.beginPath(); c.arc(293, 263, 21.5, 0, 7); c.fill(); c.beginPath(); c.arc(275.5, 285, 21.5, 0, 7); c.fill(); c.beginPath(); c.arc(310.5, 285, 21.5, 0, 7); c.fill();
+      c.beginPath(); c.moveTo(271, 262); c.lineTo(315, 262); c.lineTo(318, 286); c.lineTo(293, 297); c.lineTo(268, 286); c.fill();
+      espelha(function () { c.strokeStyle = "#C7A200"; c.lineWidth = 11; c.lineCap = "round"; c.beginPath(); c.moveTo(268, 284); c.bezierCurveTo(278, 280, 287, 286, 286, 299); c.stroke(); });
+    }
+    function leao(t, m) {
+      var ca = Math.cos(m.ang), sa = Math.sin(m.ang), PX = 660, PY = 620;
+      function T(x, y) { var ax = x - PX, ay = y - PY; return [PX + ax * ca - ay * sa + m.x, PY + ax * sa + ay * ca + m.y]; }
+      el(470, 826, 400 - m.ergue * 60, 24, "rgba(42,51,46,.16)");
+      PATAS.forEach(function (q) {
+        var passo = Math.max(0, Math.sin(Math.PI * (t / BAT + q.fase))) * 20 * (q.frente ? 1 - m.ergue : 1 - m.ergue * .8), fy = -passo;
+        if (q.frente) fy -= m.ergue * (44 + Math.sin(t * 9 + q.fase * 2.4) * 16);
+        pata(q, T, q.frente ? -m.ergue * 14 : 0, fy);
       });
+      c.save(); c.translate(PX + m.x, PY + m.y); c.rotate(m.ang); c.translate(-PX, -PY);
+      var b1 = barra(BARRA1, t, 5), b2 = barra(BARRA2, t + .4, 5), p, i;
+      /* saia de baixo, com a barra branca */
+      p = new Path2D(); p.moveTo(420, 600); curva(p, [[428, 694]].concat(desce(b2, 17).slice(2))); p.lineTo(872, 672); p.bezierCurveTo(852, 640, 834, 604, 828, 570); p.closePath(); pinta(p, "#FFFFFF");
+      var saia = new Path2D(); saia.moveTo(400, 545); curva(saia, b2); saia.bezierCurveTo(842, 628, 828, 600, 822, 566); saia.lineTo(822, 540); saia.closePath(); pinta(saia, LE);
+      c.save(); c.clip(saia); p = new Path2D(); p.moveTo(400, 530); curva(p, desce(b1, 36)); p.lineTo(836, 500); p.closePath(); pinta(p, LS); c.restore();
+      /* rabo */
+      c.save(); c.translate(770, 430); c.rotate(Math.sin(t * 6) * .13); c.translate(-770, -430);
+      p = new Path2D(); p.moveTo(735, 420); p.bezierCurveTo(778, 402, 806, 372, 823, 329); p.bezierCurveTo(856, 350, 868, 384, 866, 410); p.bezierCurveTo(864, 430, 856, 442, 840, 444); p.bezierCurveTo(820, 448, 806, 446, 780, 452); p.closePath(); pinta(p, LV); c.restore();
+      /* manto de cima */
+      p = new Path2D(); curva(p, b1, true); curva(p, volta(desce(b1, 19))); p.closePath(); pinta(p, "#FFFFFF"); c.fillStyle = "#FFFFFF"; c.beginPath(); c.moveTo(826, 545); c.quadraticCurveTo(850, 552, 846, 566); c.quadraticCurveTo(840, 575, 822, 568); c.fill();
+      var manto = new Path2D(); manto.moveTo(300, 420); manto.lineTo(470, 378); manto.bezierCurveTo(508, 398, 530, 406, 562, 405); manto.bezierCurveTo(620, 402, 660, 395, 700, 397); manto.bezierCurveTo(724, 399, 738, 407, 752, 413); manto.lineTo(793, 449); manto.bezierCurveTo(812, 476, 826, 512, 836, 552); curva(manto, volta(b1)); manto.lineTo(330, 540); manto.closePath(); pinta(manto, LV);
+      c.fillStyle = LAM; c.strokeStyle = LAM; c.lineWidth = 14; c.lineJoin = "round";
+      PINTAS.forEach(function (f, n) { c.save(); c.translate(f[0], f[1] + Math.sin(t * 4.2 - f[0] / 55) * 2.5); c.rotate(f[2]); c.beginPath(); c.moveTo(-9, -8); c.lineTo(9, -6); c.lineTo(-2, 10); c.closePath(); c.fill(); c.stroke(); c.restore(); });
+      /* gola em três camadas, da de baixo para a de cima */
+      var g = GOLA.map(function (v, n) { return barra(v, t - n * .25, 4); });
+      p = new Path2D(); p.moveTo(152, 600); curva(p, g[2]); p.lineTo(433, 598); p.closePath(); pinta(p, LV);
+      p = new Path2D(); p.moveTo(146, 538); curva(p, g[1]); p.lineTo(437, 536); p.closePath(); pinta(p, LE);
+      var gola = new Path2D(); gola.moveTo(174, 418); curva(gola, g[0]); gola.lineTo(455, 530); gola.lineTo(480, 400); gola.closePath(); pinta(gola, LV);
+      /* cabeça, com a sombra que ela faz no manto */
+      function poeCabeca() { c.translate(m.hx, m.hy); c.translate(293, 400); c.rotate(m.rot); c.translate(-293, -400); }
+      var corte = new Path2D(); corte.addPath(gola); corte.addPath(manto);
+      c.save(); c.clip(corte); poeCabeca();
+      p = new Path2D(); bocaPath(p, 140, 396, 496 + m.boca * 28); pinta(p, LC); p = new Path2D(); p.moveTo(400, 340); p.lineTo(500, 372); p.lineTo(528, 403); p.quadraticCurveTo(490, 420, 440, 424); p.lineTo(380, 440); p.closePath(); pinta(p, LC); c.restore();
+      c.save(); poeCabeca(); cabeca(m.boca, m.pisca, m.orelha, m.olho); c.restore();
+      c.restore();
     }
     function desenha(t) {
       c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, W, H);
       var s = Math.min(W / 780, H / 440);
-      c.translate(W / 2, H * .95); c.scale(s, s); c.lineCap = "round"; c.lineJoin = "round";
+      c.translate(W / 2 + 45 * s, H * .95); c.scale(s, s); c.lineCap = "round"; c.lineJoin = "round";
       var tc = t % 16, ph = (t % BAT) / BAT, pulso = Math.exp(-ph * 6);
       var ergue = janela(tc, 4, 7.2, .7), sacode = janela(tc, 7.2, 9.2, .25), abaixa = janela(tc, 10, 13.2, .6);
-      var dx = Math.sin(t * Math.PI / 4) * 18 * (1 - ergue), corpoY = Math.cos(t * Math.PI / (2 * BAT)) * 4 + abaixa * 16;
-      var rot = Math.sin(t * 1.3) * .1 * (1 - sacode) + Math.sin(t * 28) * .13 * sacode + abaixa * .2 - ergue * .08;
-      var pc = (t + .7) % 3.3, pisca = pc < .18 ? Math.sin(pc / .18 * Math.PI) : 0;
-      var boca = .12 + pulso * .1 + ergue * .45 + abaixa * (.4 + .4 * Math.sin(t * 9));
+      var mov = {
+        ergue: ergue, x: Math.sin(t * Math.PI / 4) * 26 * (1 - ergue), y: Math.cos(t * Math.PI / (2 * BAT)) * 8 + abaixa * 26, ang: ergue * .17 - abaixa * .06,
+        hx: -abaixa * 8, hy: -ergue * 18 + abaixa * 30, rot: Math.sin(t * 1.3) * .07 * (1 - sacode) + Math.sin(t * 28) * .1 * sacode + abaixa * .1 - ergue * .06,
+        boca: .1 + pulso * .12 + ergue * .6 + abaixa * (.4 + .4 * Math.sin(t * 9)), orelha: Math.sin(t * 7) * .12, olho: Math.sin(t * .9) * 7, pisca: 0
+      };
+      var pc = (t + .7) % 3.3; mov.pisca = pc < .18 ? Math.sin(pc / .18 * Math.PI) : 0;
       /* fundo */
-      el(40, -230, 230, 230, "rgba(233,160,106,.16)");
-      c.fillStyle = "rgba(42,51,46,.14)"; el(DX, 6, 92, 10, "rgba(42,51,46,.14)"); el(110, 6, 250, 13, "rgba(42,51,46,.14)");
+      el(80, -230, 230, 230, "rgba(233,160,106,.16)");
+      c.fillStyle = "rgba(42,51,46,.14)"; el(DX, 6, 92, 10, "rgba(42,51,46,.14)");
       /* ---- tocador e tambor ---- */
       var ombE = { x: DX - 30, y: -246 }, ombD = { x: DX + 30, y: -246 };
       seg({ x: DX - 16, y: -150 }, { x: DX - 20, y: -4 }, 22, TINTA); seg({ x: DX + 16, y: -150 }, { x: DX + 20, y: -4 }, 22, TINTA);
@@ -740,10 +811,11 @@
       [0, 1].forEach(function (lado) {
         var off = lado ? BAT : 0, p = (((t - off) / (2 * BAT)) % 1 + 1) % 1;
         var h = p < .55 ? Math.sin(p / .55 * Math.PI / 2) : 1 - Math.pow((p - .55) / .45, 2);
-        var sg = lado ? -1 : 1, mao = { x: DX + sg * (26 + h * 6), y: -198 - h * 74 };
-        var om = lado ? ombE : ombD, k = ik(om, 46, 44, mao, -sg);
+        /* o cotovelo aponta sempre para fora: desce com a batida e sobe com a baqueta */
+        var sg = lado ? -1 : 1, om = lado ? ombE : ombD, a1 = mix(.87, -.2, h), a2 = mix(2.8, 4.25, h);
+        var k = { j: { x: om.x + sg * Math.cos(a1) * 46, y: om.y + Math.sin(a1) * 46 } }; k.p = { x: k.j.x + sg * Math.cos(a2) * 44, y: k.j.y + Math.sin(a2) * 44 };
         seg(om, k.j, 17, TINTA); seg(k.j, k.p, 14, TINTA); seg(om, k.j, 13, ROUPA); seg(k.j, k.p, 10, ROUPA);
-        var ang = mix(Math.PI * .5 + sg * -.35, -Math.PI * .5 - sg * -.6, h);
+        var ang = mix(Math.PI * .5 - .1, -Math.PI * .5 + .25, h); if (sg < 0) ang = Math.PI - ang;
         seg(k.p, { x: k.p.x + Math.cos(ang) * 48, y: k.p.y + Math.sin(ang) * 48 }, 5, MADEIRA);
         el(k.p.x, k.p.y, 7, 7, PELE, TINTA, 1.5);
       });
@@ -761,32 +833,8 @@
         c.beginPath(); c.ellipse(ix, -168, 6 + tb * 110, 1.5 + tb * 24, 0, 0, 7); c.stroke();
         c.lineWidth = 3; [-.5, 0, .5].forEach(function (q) { var a2 = -Math.PI / 2 + q, r1 = 24 + tb * 40, r2 = r1 + 14; c.beginPath(); c.moveTo(ix + Math.cos(a2) * r1, -176 + Math.sin(a2) * r1); c.lineTo(ix + Math.cos(a2) * r2, -176 + Math.sin(a2) * r2); c.stroke(); });
       }
-      /* ---- o leão (dois praticantes) ---- */
-      var FQ = { x: -58 + dx, y: -108 + corpoY - ergue * 6 }, BQ = { x: 178 + dx * .6, y: -112 + corpoY * .8 - ergue * 12 }, HC = { x: -104 + dx, y: -204 + corpoY - ergue * 70 + abaixa * 20 };
-      var cauda = { x: 318 + dx * .5, y: -150 + corpoY * .6 + Math.sin(t * 6) * 5 };
-      perna(BQ, { x: BQ.x + 34, y: 0 }, 1); perna(FQ, { x: FQ.x + 30, y: 0 }, 1);
-      /* corpo de tecido, arredondado */
-      c.save();
-      var corpo = new Path2D(); corpo.moveTo(HC.x + 24, HC.y - 60);
-      corpo.bezierCurveTo(HC.x + 120, HC.y - 118, BQ.x - 70, BQ.y - 176, BQ.x + 34, BQ.y - 128);
-      corpo.bezierCurveTo(BQ.x + 118, BQ.y - 92, cauda.x + 40, BQ.y - 18, cauda.x - 4, BQ.y + 34);
-      corpo.lineTo(FQ.x - 4, FQ.y + 40); corpo.lineTo(HC.x + 40, HC.y + 34); corpo.closePath();
-      c.fillStyle = RL; c.fill(corpo); c.save(); c.clip(corpo);
-      c.fillStyle = RD; c.fillRect(-260, BQ.y - 6, 720, 80);
-      c.strokeStyle = LN; c.lineWidth = 3.5;
-      for (var fy = -290; fy < 20; fy += 30) { c.beginPath(); for (var fx = -200; fx <= 420; fx += 8) { var px0 = fx + dx * .7, py0 = fy + corpoY + Math.sin(fx / 15 + t * 2) * 5; if (fx === -200) c.moveTo(px0, py0); else c.lineTo(px0, py0); } c.stroke(); }
-      c.restore();
-      c.strokeStyle = LN; c.lineWidth = 3.5; c.stroke(corpo);
-      c.restore();
-      /* rabinho */
-      c.save(); c.translate(BQ.x + 96, BQ.y - 96 + Math.sin(t * 6) * 4); c.rotate(.5 + Math.sin(t * 6) * .15);
-      c.beginPath(); c.moveTo(-8, 10); c.bezierCurveTo(-10, -14, 10, -26, 24, -16); c.bezierCurveTo(14, -12, 8, -2, 8, 12); c.closePath(); c.fillStyle = RL; c.fill(); c.strokeStyle = LN; c.lineWidth = 3.5; c.stroke();
-      c.restore();
-      perna(FQ, { x: FQ.x - 34, y: 0 }, -1); perna(BQ, { x: BQ.x - 26, y: 0 }, -1);
-      /* cabeça */
-      c.save(); c.translate(HC.x, HC.y); c.rotate(rot); c.scale(1.22, 1.22);
-      cabeca(boca, pisca, Math.sin(t * 7) * .22, -3 + Math.sin(t * .9) * 2.5);
-      c.restore();
+      /* ---- o leão ---- */
+      c.save(); c.translate(LX, 0); c.scale(ESCALA, ESCALA); c.translate(-470, -819); leao(t, mov); c.restore();
     }
     function tam() { D = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * D); cv.height = Math.round(H * D); desenha(atual); }
     new ResizeObserver(tam).observe(cv); tam();

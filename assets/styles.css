@@ -990,3 +990,16 @@ blockquote { margin: 1rem 0; font: 500 clamp(1.25rem, 2.2vw, 1.75rem)/1.35 var(-
   .flor__btn .zh { font-size: 1.2rem; }
   .flor__zh { font-size: 34px; }
 }
+
+/* ===================== SiteCaio8 ===================== */
+/* Subtextos justificados em todas as páginas; a divisão de sílabas evita buracos entre as palavras */
+main p:not(.status):not(.aula__vazia):not(.aula__carregando):not(.capa__zh):not(.capa__sub):not(.yinyang__nome):not(.yinyang__par):not(.golpe-info):not(.trajetoria__perg):not(.taichi__legenda),
+main blockquote, .leitura li, .vertente li, .nome__lista li, .ligas li, .legenda li, .ciclo__paineis li, .instrumentos li { text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 8 3 3; overflow-wrap: break-word; }
+/* Os caracteres chineses não se afastam um do outro na justificação */
+main p .zh, main li .zh, main blockquote .zh { display: inline-block; text-align: left; text-justify: none; }
+.nb { white-space: nowrap; }
+/* Títulos de cartões, listas de nomes curtos e referências com links ficam alinhados à esquerda */
+.legenda b, .instrumentos b, .ciclo__paineis b, .nome__lista b, .ligas b, .mestres18 li, .lista-tres li, .curriculo li, .cores-leao li, .fontes li, .fontes p { text-align: left; -webkit-hyphens: manual; hyphens: manual; }
+
+/* Tabelas centralizadas: 12 Princípios (Kung Fu) e Movimentação tradicional (Dança do Leão) */
+.dados--centro th, .dados--centro td { text-align: center; }
