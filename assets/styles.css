@@ -245,7 +245,7 @@ blockquote { margin: 1rem 0; font: 500 clamp(1.25rem, 2.2vw, 1.75rem)/1.35 var(-
 .traco-amostra { width: 3rem; border-top: 3px solid var(--tinta); }
 .traco-amostra--d { border-top-style: dashed; }
 .arvore-rolar { overflow: auto; padding: 0 1rem 3rem; }
-.arvore-rolar svg { width: 3140px; max-width: none; height: auto; overflow: visible; }
+.arvore-rolar svg { width: 3830px; max-width: none; height: auto; overflow: visible; }
 .no rect { fill: var(--papel); stroke: var(--tinta); stroke-width: 1.5; }
 .no text { fill: var(--tinta); font: 600 11px var(--corpo); text-anchor: middle; }
 .no text.data { font-weight: 500; }
@@ -259,6 +259,8 @@ blockquote { margin: 1rem 0; font: 500 clamp(1.25rem, 2.2vw, 1.75rem)/1.35 var(-
 .l-ps { background: #BDE5E7; border-color: #1A7F86; } .no.l-ps rect { fill: #BDE5E7; stroke: #1A7F86; }
 .l-hk { background: #2B7A45; border-color: #1F6B36; } .no.l-hk rect { fill: #2B7A45; stroke: #1F6B36; }
 .l-6h { background: #EE9A5E; border-color: #BF4A14; } .no.l-6h rect { fill: #EE9A5E; stroke: #BF4A14; }
+.l-ab { background: #FFEFB8; border-color: #B58A1C; } .no.l-ab rect { fill: #FFEFB8; stroke: #B58A1C; }
+.l-tt { background: #E4E4E0; border-color: #6B6B66; } .no.l-tt rect { fill: #E4E4E0; stroke: #6B6B66; }
 .no.l-no text, .no.l-hk text { fill: var(--papel); }
 .no--prof rect { fill: var(--sol); stroke: var(--sol-esc); stroke-width: 2.5; }
 .no:focus-visible { outline: none; }

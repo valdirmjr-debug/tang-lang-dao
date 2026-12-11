@@ -979,8 +979,8 @@
   /* ---------- A arvore ---------- */
   var alvoA = $("#arvore");
   if (alvoA) {
-    var NS = "http://www.w3.org/2000/svg", nos = {}, H2 = 58, W_ARV = 3140, H_ARV = 1420;
-    var CORES = { pt: "#2A332E", fa: "#6E9F6B", sd: "#5F82B5", op: "#AD6410", fs: "#8D6AA0", se: "#A94E43", no: "#7E1F2E", ps: "#1A7F86", hk: "#1F6B36", "6h": "#BF4A14" };
+    var NS = "http://www.w3.org/2000/svg", nos = {}, H2 = 60, W_ARV = 3830, H_ARV = 1510;
+    var CORES = { pt: "#2A332E", fa: "#6E9F6B", sd: "#5F82B5", op: "#AD6410", fs: "#8D6AA0", se: "#A94E43", no: "#7E1F2E", ps: "#1A7F86", hk: "#1F6B36", "6h": "#BF4A14", ab: "#B58A1C", tt: "#6B6B66" };
     $$("#arvore-dados li").forEach(function (li) {
       var pz = li.textContent.split("|");
       li.textContent = pz[0].replace(/\//g, " ") + ", " + pz[1];
@@ -988,7 +988,7 @@
         i: li.dataset.i, n: pz[0].split("/"), d: pz[1], x: +li.dataset.x, y: +li.dataset.y, w: +li.dataset.w, h: +li.dataset.h || H2, l: li.dataset.l || "",
         de: (li.dataset.de || "").split(" ").filter(Boolean).map(function (z) {
           var q = z.split(":");
-          return { i: q[0], cor: q[1] || "pt", tr: q[2] === "d", via: q[3] ? q[3].split(";").map(function (v) { return v.split(",").map(Number); }) : null };
+          return { i: q[0], cor: q[1] || "pt", tr: q[2] === "d", ida: q[2] === "b", via: q[3] ? q[3].split(";").map(function (v) { return v.split(",").map(Number); }) : null };
         }),
         fi: [], fios: []
       };
@@ -1000,7 +1000,7 @@
     var defs = document.createElementNS(NS, "defs");
     Object.keys(CORES).forEach(function (c2) {
       var m = document.createElementNS(NS, "marker"), pa = document.createElementNS(NS, "path");
-      m.setAttribute("id", "seta-" + c2); m.setAttribute("viewBox", "0 0 10 10"); m.setAttribute("refX", "9"); m.setAttribute("refY", "5"); m.setAttribute("markerWidth", "9"); m.setAttribute("markerHeight", "9"); m.setAttribute("markerUnits", "userSpaceOnUse"); m.setAttribute("orient", "auto");
+      m.setAttribute("id", "seta-" + c2); m.setAttribute("viewBox", "0 0 10 10"); m.setAttribute("refX", "9"); m.setAttribute("refY", "5"); m.setAttribute("markerWidth", "9"); m.setAttribute("markerHeight", "9"); m.setAttribute("markerUnits", "userSpaceOnUse"); m.setAttribute("orient", "auto-start-reverse");
       pa.setAttribute("d", "M0 0L10 5L0 10Z"); pa.setAttribute("fill", CORES[c2]); m.appendChild(pa); defs.appendChild(m);
     });
     svg.appendChild(defs);
@@ -1011,15 +1011,15 @@
         if (d.via) tr = "M" + d.via.map(function (v) { return v[0] + " " + v[1]; }).join("L");
         else { var y1 = p.y + p.h / 2, y2 = n.y - n.h / 2, ym = (y1 + y2) / 2; tr = "M" + p.x + " " + y1 + "V" + ym + "H" + n.x + "V" + y2; }
         f.setAttribute("d", tr); f.setAttribute("class", "fio" + (d.tr ? " fio--treinou" : "")); f.style.stroke = CORES[d.cor]; f.setAttribute("marker-end", "url(#seta-" + d.cor + ")");
-        f.dataset.a = d.i; f.dataset.b = k; svg.appendChild(f); n.fios.push(f); p.fios.push(f);
+        if (d.ida) f.setAttribute("marker-start", "url(#seta-" + d.cor + ")"); f.dataset.a = d.i; f.dataset.b = k; svg.appendChild(f); n.fios.push(f); p.fios.push(f);
       });
     });
     ids.forEach(function (k) {
-      var n = nos[k], g = document.createElementNS(NS, "g"), r = document.createElementNS(NS, "rect"), linhas = n.n.concat(["(" + n.d + ")"]), y0 = n.y - (linhas.length - 1) * 7.5 + 4;
+      var n = nos[k], g = document.createElementNS(NS, "g"), r = document.createElementNS(NS, "rect"), linhas = n.n.concat(["(" + n.d + ")"]), passoL = linhas.length > 3 ? 13.5 : 15, y0 = n.y - (linhas.length - 1) * passoL / 2 + 4;
       g.setAttribute("class", "no" + (n.l ? " l-" + n.l : "") + (k === "caio" ? " no--prof" : "")); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", n.n.join(" ") + ", " + n.d);
       r.setAttribute("x", n.x - n.w / 2); r.setAttribute("y", n.y - n.h / 2); r.setAttribute("width", n.w); r.setAttribute("height", n.h);
       g.appendChild(r);
-      linhas.forEach(function (t, i) { var a = document.createElementNS(NS, "text"); a.setAttribute("x", n.x); a.setAttribute("y", y0 + i * 15); a.textContent = t; if (i === linhas.length - 1) a.setAttribute("class", "data"); g.appendChild(a); });
+      linhas.forEach(function (t, i) { var a = document.createElementNS(NS, "text"); a.setAttribute("x", n.x); a.setAttribute("y", y0 + i * passoL); a.textContent = t; if (i === linhas.length - 1) a.setAttribute("class", "data"); g.appendChild(a); });
       svg.appendChild(g); n.g = g;
       function acao() { foca(k, true); $$(".filtro").forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); }
       g.addEventListener("click", acao);
