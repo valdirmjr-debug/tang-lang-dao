@@ -979,8 +979,8 @@
   /* ---------- A arvore ---------- */
   var alvoA = $("#arvore");
   if (alvoA) {
-    var NS = "http://www.w3.org/2000/svg", nos = {}, H2 = 60, W_ARV = 3830, H_ARV = 1510;
-    var CORES = { pt: "#2A332E", fa: "#6E9F6B", sd: "#5F82B5", op: "#AD6410", fs: "#8D6AA0", se: "#A94E43", no: "#7E1F2E", ps: "#1A7F86", hk: "#1F6B36", "6h": "#BF4A14", ab: "#B58A1C", tt: "#6B6B66" };
+    var NS = "http://www.w3.org/2000/svg", nos = {}, H2 = 60, W_ARV = 4580, H_ARV = 1745;
+    var CORES = { pt: "#2A332E", fa: "#6E9F6B", sd: "#5F82B5", op: "#AD6410", fs: "#8D6AA0", se: "#7E1F2E", no: "#A94E43", ps: "#1B7299", hk: "#1F6B36", "6h": "#BF4A14", ab: "#B58A1C", tt: "#6B6B66" };
     $$("#arvore-dados li").forEach(function (li) {
       var pz = li.textContent.split("|");
       li.textContent = pz[0].replace(/\//g, " ") + ", " + pz[1];
@@ -988,7 +988,7 @@
         i: li.dataset.i, n: pz[0].split("/"), d: pz[1], x: +li.dataset.x, y: +li.dataset.y, w: +li.dataset.w, h: +li.dataset.h || H2, l: li.dataset.l || "",
         de: (li.dataset.de || "").split(" ").filter(Boolean).map(function (z) {
           var q = z.split(":");
-          return { i: q[0], cor: q[1] || "pt", tr: q[2] === "d", ida: q[2] === "b", via: q[3] ? q[3].split(";").map(function (v) { return v.split(",").map(Number); }) : null };
+          return { i: q[0], cor: q[1] || "pt", tr: /d/.test(q[2]), ida: /b/.test(q[2]), via: q[3] ? q[3].split(";").map(function (v) { return v.split(",").map(Number); }) : null };
         }),
         fi: [], fios: []
       };
@@ -1034,6 +1034,7 @@
       if (desc) { var abaixo = {}; (function desce(x) { if (abaixo[x]) return; abaixo[x] = 1; nos[x].g.classList.add("aceso"); nos[x].fi.forEach(function (y) { nos[x].fios.forEach(function (f) { if (f.dataset.a === x && f.dataset.b === y) f.classList.add("aceso"); }); desce(y); }); })(k); }
     }
     alvoA.appendChild(svg);
+    alvoA.scrollLeft = nos[ids[0]].x - alvoA.clientWidth / 2; // abre no fundador, no meio da árvore
     $$(".filtro").forEach(function (b, _, t) { b.addEventListener("click", function () { t.forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); foca(b.dataset.alvo, false); }); });
   }
 
